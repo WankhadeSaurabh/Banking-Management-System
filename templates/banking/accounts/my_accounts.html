@@ -1,0 +1,417 @@
+{% extends "banking/base.html" %}
+
+{% load static %}
+
+{% block title %}
+SecureBank - My Accounts
+{% endblock %}
+
+
+{% block content %}
+
+<link rel="stylesheet"
+      href="{% static 'css/my_accounts.css' %}">
+
+
+<div class="accounts-page">
+
+
+    <!-- ================================================= -->
+    <!-- PAGE HEADER -->
+    <!-- ================================================= -->
+
+    <div class="accounts-header">
+
+        <div class="header-left">
+
+            <div class="page-icon">
+                <i class="fa-solid fa-wallet"></i>
+            </div>
+
+            <div>
+
+                <h1>
+                    My Accounts
+                </h1>
+
+                <p>
+                    Manage and view all your bank accounts.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <a href="{% url 'create_account' %}"
+           class="create-account-btn">
+
+            <i class="fa-solid fa-plus"></i>
+
+            Create New Account
+
+        </a>
+
+    </div>
+
+
+
+    <!-- ================================================= -->
+    <!-- BREADCRUMB -->
+    <!-- ================================================= -->
+
+    <div class="breadcrumb">
+
+        <a href="{% url 'dashboard' %}">
+
+            <i class="fa-solid fa-house"></i>
+
+            Dashboard
+
+        </a>
+
+        <i class="fa-solid fa-chevron-right"></i>
+
+        <span>
+            My Accounts
+        </span>
+
+    </div>
+
+
+
+    <!-- ================================================= -->
+    <!-- ACCOUNTS SECTION -->
+    <!-- ================================================= -->
+
+    <section class="accounts-section">
+
+
+        <!-- SECTION HEADER -->
+
+        <div class="section-header">
+
+            <div>
+
+                <h2>
+                    My Bank Accounts
+                </h2>
+
+                <p>
+                    Your active and registered bank accounts
+                </p>
+
+            </div>
+
+
+            <div class="account-count">
+
+                <i class="fa-solid fa-layer-group"></i>
+
+                <span>
+                    {{ accounts|length }}
+                </span>
+
+                <small>
+                    Account{{ accounts|length|pluralize }}
+                </small>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ================================================= -->
+        <!-- ACCOUNT LIST -->
+        <!-- ================================================= -->
+
+        <div class="accounts-grid">
+
+
+            {% for account in accounts %}
+
+
+            <div class="account-card">
+
+
+                <!-- CARD TOP -->
+
+                <div class="account-card-top">
+
+
+                    <div class="account-title">
+
+
+                        <div class="account-type-icon">
+
+                            {% if account.account_type == "SAVINGS" %}
+
+                                <i class="fa-solid fa-piggy-bank"></i>
+
+                            {% elif account.account_type == "CURRENT" %}
+
+                                <i class="fa-solid fa-building-columns"></i>
+
+                            {% elif account.account_type == "FIXED" %}
+
+                                <i class="fa-solid fa-vault"></i>
+
+                            {% elif account.account_type == "RECURRING" %}
+
+                                <i class="fa-solid fa-coins"></i>
+
+                            {% else %}
+
+                                <i class="fa-solid fa-wallet"></i>
+
+                            {% endif %}
+
+                        </div>
+
+
+                        <div>
+
+                            <span class="account-label">
+                                Bank Account
+                            </span>
+
+                            <h3>
+                                {{ account.get_account_type_display }}
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- STATUS -->
+
+                    {% if account.status == "ACTIVE" %}
+
+                        <span class="status-badge active">
+
+                            <i class="fa-solid fa-circle"></i>
+
+                            Active
+
+                        </span>
+
+                    {% elif account.status == "PENDING" %}
+
+                        <span class="status-badge pending">
+
+                            <i class="fa-solid fa-circle"></i>
+
+                            Pending
+
+                        </span>
+
+                    {% elif account.status == "BLOCKED" %}
+
+                        <span class="status-badge blocked">
+
+                            <i class="fa-solid fa-circle"></i>
+
+                            Blocked
+
+                        </span>
+
+                    {% else %}
+
+                        <span class="status-badge">
+
+                            {{ account.get_status_display }}
+
+                        </span>
+
+                    {% endif %}
+
+
+                </div>
+
+
+
+                <!-- ================================================= -->
+                <!-- ACCOUNT NUMBER -->
+                <!-- ================================================= -->
+
+                <div class="account-number-box">
+
+                    <span>
+                        Account Number
+                    </span>
+
+                    <strong>
+
+                        XXXX XXXX
+                        {{ account.account_number|slice:"-4:" }}
+
+                    </strong>
+
+                </div>
+
+
+
+                <!-- ================================================= -->
+                <!-- ACCOUNT DETAILS -->
+                <!-- ================================================= -->
+
+                <div class="account-details">
+
+
+                    <div class="detail-item">
+
+                        <span>
+                            IFSC Code
+                        </span>
+
+                        <strong>
+                            {{ account.ifsc_code }}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail-item">
+
+                        <span>
+                            Branch
+                        </span>
+
+                        <strong>
+                            {{ account.branch_name }}
+                        </strong>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- ================================================= -->
+                <!-- BALANCE -->
+                <!-- ================================================= -->
+
+                <div class="balance-box">
+
+                    <span>
+                        Available Balance
+                    </span>
+
+                    <strong>
+
+                        ₹{{ account.balance|floatformat:2 }}
+
+                    </strong>
+
+                </div>
+
+
+
+                <!-- ================================================= -->
+                <!-- CARD FOOTER -->
+                <!-- ================================================= -->
+
+                <div class="account-footer">
+
+
+                    <div class="secure-info">
+
+                        <i class="fa-solid fa-shield-halved"></i>
+
+                        <span>
+                            Secure Account
+                        </span>
+
+                    </div>
+
+
+                    <a href="{% url 'fund_transfer' %}"
+                       class="transfer-link">
+
+                        Fund Transfer
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </a>
+
+
+                </div>
+
+
+            </div>
+
+
+            {% empty %}
+
+
+            <!-- ================================================= -->
+            <!-- EMPTY STATE -->
+            <!-- ================================================= -->
+
+            <div class="empty-account">
+
+                <div class="empty-icon">
+
+                    <i class="fa-solid fa-wallet"></i>
+
+                </div>
+
+
+                <h3>
+                    No Bank Accounts Found
+                </h3>
+
+
+                <p>
+                    You don't have any bank accounts yet.
+                    Create your first account to get started.
+                </p>
+
+
+                <a href="{% url 'create_account' %}"
+                   class="create-account-btn">
+
+                    <i class="fa-solid fa-plus"></i>
+
+                    Create Account
+
+                </a>
+
+            </div>
+
+
+            {% endfor %}
+
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- ================================================= -->
+    <!-- BACK TO DASHBOARD -->
+    <!-- ================================================= -->
+
+    <div class="back-section">
+
+        <a href="{% url 'dashboard' %}"
+           class="back-btn">
+
+            <i class="fa-solid fa-arrow-left"></i>
+
+            Back to Dashboard
+
+        </a>
+
+    </div>
+
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,210 @@
+/* ============================= */
+/* ADD CARD PAGE */
+/* ============================= */
+
+.payment-card {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 30px;
+    max-width: 750px;
+    margin-top: 25px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+}
+
+
+/* CARD HEADING */
+
+.card-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.heading-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 22px;
+}
+
+.card-heading h2 {
+    margin: 0;
+    font-size: 22px;
+}
+
+.card-heading p {
+    margin: 5px 0 0;
+    font-size: 14px;
+}
+
+
+/* FORM */
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.form-group label span {
+    color: #dc2626;
+}
+
+
+/* INPUT + SELECT */
+
+.form-control {
+    width: 100%;
+    box-sizing: border-box;
+
+    padding: 12px 14px;
+
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+
+    font-size: 14px;
+
+    outline: none;
+
+    background: #ffffff;
+
+    transition: 0.2s;
+}
+
+.form-control:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.10);
+}
+
+
+/* SECURITY NOTE */
+
+.secure-note {
+    display: flex;
+    gap: 12px;
+
+    padding: 15px;
+
+    margin-top: 10px;
+    margin-bottom: 25px;
+
+    border-radius: 10px;
+
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+}
+
+.secure-note > i {
+    font-size: 20px;
+    margin-top: 2px;
+}
+
+.secure-note strong {
+    display: block;
+    font-size: 14px;
+}
+
+.secure-note p {
+    margin: 5px 0 0;
+    font-size: 13px;
+}
+
+
+/* BUTTONS */
+
+.form-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+
+    margin-top: 25px;
+}
+
+.cancel-button,
+.pay-button {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    padding: 12px 20px;
+
+    border-radius: 8px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    text-decoration: none;
+
+    cursor: pointer;
+}
+
+.cancel-button {
+    background: #f3f4f6;
+    color: #374151;
+}
+
+.pay-button {
+    border: none;
+    color: #ffffff;
+    background: #2563eb;
+}
+
+.pay-button:hover {
+    background: #1d4ed8;
+}
+
+
+/* MESSAGES */
+
+.message {
+    padding: 13px 16px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.message.success {
+    background: #dcfce7;
+}
+
+.message.error {
+    background: #fee2e2;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+
+    .cards-page {
+        padding: 15px;
+    }
+
+    .payment-card {
+        padding: 20px;
+    }
+
+    .form-buttons {
+        flex-direction: column;
+    }
+
+    .cancel-button,
+    .pay-button {
+        width: 100%;
+    }
+
+}

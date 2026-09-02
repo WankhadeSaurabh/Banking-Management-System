@@ -1,0 +1,629 @@
+/* ============================= */
+/* PAGE HEADER */
+/* ============================= */
+
+.page-header {
+    padding: 25px;
+    background: #f7f9fc;
+}
+
+.page-header h1 {
+    margin: 0 0 8px;
+    font-size: 26px;
+    color: #102044;
+}
+
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: #60718a;
+}
+
+.breadcrumb a {
+    color: #0868ee;
+    text-decoration: none;
+}
+
+.breadcrumb a:hover {
+    text-decoration: underline;
+}
+
+
+
+/* ============================= */
+/* MESSAGE */
+/* ============================= */
+
+.message {
+    margin: 0 25px 20px;
+    padding: 13px 16px;
+    border-radius: 7px;
+    background: #eaf7ed;
+    color: #19833d;
+    border: 1px solid #bfe6c9;
+    font-size: 14px;
+}
+
+.message i {
+    margin-right: 8px;
+}
+
+
+
+/* ============================= */
+/* MAIN LAYOUT */
+/* ============================= */
+
+.deposit-layout {
+    padding: 0 25px 30px;
+
+    display: grid;
+
+    grid-template-columns: 2fr 1fr;
+
+    gap: 22px;
+
+    align-items: start;
+}
+
+
+
+/* ============================= */
+/* COMMON CARD */
+/* ============================= */
+
+.deposit-card,
+.info-card {
+    background: white;
+
+    border: 1px solid #e3e8ef;
+
+    border-radius: 8px;
+
+    box-shadow: 0 2px 8px rgba(20, 40, 70, .04);
+}
+
+
+
+/* ============================= */
+/* DEPOSIT CARD */
+/* ============================= */
+
+.deposit-card {
+    padding: 25px;
+}
+
+
+
+/* ============================= */
+/* HEADING */
+/* ============================= */
+
+.section-heading {
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+
+    padding-bottom: 20px;
+
+    border-bottom: 1px solid #edf0f4;
+}
+
+.heading-icon {
+    width: 45px;
+
+    height: 45px;
+
+    border-radius: 8px;
+
+    background: #eaf2ff;
+
+    color: #0868ee;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 20px;
+}
+
+.section-heading h2 {
+    margin: 0;
+
+    font-size: 18px;
+
+    color: #102044;
+}
+
+.section-heading p {
+    margin: 5px 0 0;
+
+    color: #718096;
+
+    font-size: 12px;
+}
+
+
+
+/* ============================= */
+/* FORM */
+/* ============================= */
+
+.form-group {
+    margin-top: 22px;
+}
+
+.form-group label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    color: #203653;
+}
+
+.form-group label span {
+    color: #dc2626;
+}
+
+.form-group label small {
+    color: #7b899d;
+
+    font-weight: normal;
+}
+
+
+
+/* ============================= */
+/* SELECT */
+/* ============================= */
+
+select {
+    width: 100%;
+
+    padding: 13px;
+
+    border: 1px solid #d8e0ea;
+
+    border-radius: 6px;
+
+    background: white;
+
+    color: #203653;
+
+    outline: none;
+
+    font-size: 14px;
+}
+
+select:focus {
+    border-color: #0868ee;
+
+    box-shadow: 0 0 0 3px rgba(8, 104, 238, .08);
+}
+
+
+
+/* ============================= */
+/* AMOUNT */
+/* ============================= */
+
+.amount-input {
+    display: flex;
+
+    align-items: center;
+
+    border: 1px solid #d8e0ea;
+
+    border-radius: 6px;
+
+    overflow: hidden;
+
+    background: white;
+}
+
+.amount-input span {
+    padding: 13px 15px;
+
+    background: #f4f7fb;
+
+    color: #0868ee;
+
+    font-weight: bold;
+
+    border-right: 1px solid #d8e0ea;
+}
+
+.amount-input input {
+    width: 100%;
+
+    border: 0;
+
+    outline: none;
+
+    padding: 13px;
+
+    font-size: 15px;
+}
+
+.amount-input:focus-within {
+    border-color: #0868ee;
+
+    box-shadow: 0 0 0 3px rgba(8, 104, 238, .08);
+}
+
+
+
+/* ============================= */
+/* QUICK AMOUNT */
+/* ============================= */
+
+.quick-amounts {
+    display: flex;
+
+    gap: 10px;
+
+    flex-wrap: wrap;
+}
+
+.quick-amount {
+    padding: 9px 18px;
+
+    border: 1px solid #d7dfe9;
+
+    border-radius: 5px;
+
+    background: white;
+
+    color: #203653;
+
+    cursor: pointer;
+
+    font-size: 13px;
+}
+
+.quick-amount:hover {
+    border-color: #0868ee;
+
+    color: #0868ee;
+
+    background: #f5f9ff;
+}
+
+
+
+/* ============================= */
+/* TEXTAREA */
+/* ============================= */
+
+textarea {
+    width: 100%;
+
+    padding: 13px;
+
+    border: 1px solid #d8e0ea;
+
+    border-radius: 6px;
+
+    resize: vertical;
+
+    outline: none;
+
+    font-family: Arial, sans-serif;
+
+    font-size: 14px;
+}
+
+textarea:focus {
+    border-color: #0868ee;
+
+    box-shadow: 0 0 0 3px rgba(8, 104, 238, .08);
+}
+
+
+
+/* ============================= */
+/* SECURITY NOTE */
+/* ============================= */
+
+.secure-note {
+    margin-top: 22px;
+
+    padding: 14px;
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 12px;
+
+    background: #effbf3;
+
+    border: 1px solid #c9ead2;
+
+    border-radius: 6px;
+
+    color: #16853c;
+
+    font-size: 13px;
+}
+
+.secure-note i {
+    margin-top: 2px;
+
+    font-size: 16px;
+}
+
+.secure-note strong {
+    display: block;
+}
+
+.secure-note p {
+    margin: 5px 0 0;
+
+    color: #4c8060;
+
+    font-size: 12px;
+}
+
+
+
+/* ============================= */
+/* BUTTONS */
+/* ============================= */
+
+.form-buttons {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-top: 25px;
+}
+
+.cancel-button {
+    padding: 12px 25px;
+
+    border: 1px solid #d5dde7;
+
+    border-radius: 6px;
+
+    color: #203653;
+
+    text-decoration: none;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    background: white;
+}
+
+.cancel-button:hover {
+    background: #f7f9fc;
+}
+
+.deposit-button {
+    padding: 12px 25px;
+
+    border: 0;
+
+    border-radius: 6px;
+
+    background: #0868ee;
+
+    color: white;
+
+    cursor: pointer;
+
+    font-size: 14px;
+
+    font-weight: 600;
+}
+
+.deposit-button:hover {
+    background: #075dcc;
+}
+
+
+
+/* ============================= */
+/* INFO CARD */
+/* ============================= */
+
+.info-card {
+    padding: 22px;
+}
+
+.info-heading {
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    padding-bottom: 18px;
+
+    border-bottom: 1px solid #edf0f4;
+}
+
+.info-heading h2 {
+    margin: 0;
+
+    font-size: 16px;
+
+    color: #102044;
+}
+
+.info-icon {
+    color: #0868ee;
+
+    font-size: 18px;
+}
+
+
+
+/* ============================= */
+/* INFO ITEM */
+/* ============================= */
+
+.info-item {
+    display: flex;
+
+    gap: 13px;
+
+    margin-top: 22px;
+}
+
+.info-number {
+    min-width: 30px;
+
+    height: 30px;
+
+    border-radius: 50%;
+
+    background: #eaf2ff;
+
+    color: #0868ee;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-weight: bold;
+
+    font-size: 13px;
+}
+
+.info-item strong {
+    font-size: 13px;
+
+    color: #203653;
+}
+
+.info-item p {
+    margin: 5px 0 0;
+
+    color: #718096;
+
+    font-size: 12px;
+
+    line-height: 1.5;
+}
+
+
+
+/* ============================= */
+/* IMPORTANT NOTE */
+/* ============================= */
+
+.important-note {
+    margin-top: 25px;
+
+    padding: 14px;
+
+    display: flex;
+
+    gap: 10px;
+
+    background: #fff8e7;
+
+    border: 1px solid #f5df9d;
+
+    border-radius: 6px;
+
+    color: #815d00;
+}
+
+.important-note i {
+    margin-top: 2px;
+}
+
+.important-note strong {
+    font-size: 13px;
+}
+
+.important-note p {
+    margin: 5px 0 0;
+
+    font-size: 12px;
+
+    line-height: 1.5;
+}
+
+
+
+/* ============================= */
+/* NO ACCOUNT */
+/* ============================= */
+
+.no-account {
+    padding: 14px;
+
+    border: 1px solid #f3caca;
+
+    background: #fff5f5;
+
+    color: #c53030;
+
+    border-radius: 6px;
+
+    font-size: 13px;
+}
+
+.no-account i {
+    margin-right: 7px;
+}
+
+
+
+/* ============================= */
+/* RESPONSIVE */
+/* ============================= */
+
+@media (max-width: 1000px) {
+
+    .deposit-layout {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .page-header {
+        padding: 20px;
+    }
+
+    .deposit-layout {
+        padding: 0 20px 25px;
+    }
+
+    .deposit-card,
+    .info-card {
+        padding: 18px;
+    }
+
+    .form-buttons {
+        gap: 10px;
+    }
+
+    .cancel-button,
+    .deposit-button {
+        padding: 11px 16px;
+    }
+
+}

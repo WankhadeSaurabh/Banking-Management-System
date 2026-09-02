@@ -1,0 +1,321 @@
+.cards-page {
+    padding: 30px;
+}
+
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+
+.page-header h1 {
+    margin: 0;
+    font-size: 30px;
+}
+
+
+.breadcrumb {
+    display: flex;
+    gap: 10px;
+    margin-top: 8px;
+    font-size: 14px;
+}
+
+
+.breadcrumb a {
+    text-decoration: none;
+}
+
+
+.add-card-btn {
+    text-decoration: none;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+
+.summary-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+
+.summary-card {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+}
+
+
+.summary-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+}
+
+
+.summary-icon.blue {
+    background: #e8f0ff;
+}
+
+
+.summary-icon.green {
+    background: #e8f8ef;
+}
+
+
+.summary-icon.purple {
+    background: #f0eaff;
+}
+
+
+.summary-card span {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+
+.summary-card strong {
+    font-size: 24px;
+}
+
+
+.cards-section {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+}
+
+
+.section-heading h2 {
+    margin: 0;
+}
+
+
+.section-heading p {
+    margin-top: 5px;
+}
+
+
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    margin-top: 25px;
+}
+
+
+.bank-card {
+    min-height: 220px;
+    border-radius: 18px;
+    padding: 25px;
+    color: white;
+    background: linear-gradient(
+        135deg,
+        #172554,
+        #2563eb
+    );
+    box-shadow: 0 10px 25px rgba(0,0,0,0.18);
+}
+
+
+.bank-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+
+.bank-name {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+
+.card-contactless {
+    font-size: 22px;
+    transform: rotate(90deg);
+}
+
+
+.card-chip {
+    width: 48px;
+    height: 36px;
+    margin-top: 25px;
+    border-radius: 7px;
+    background: #d9d9d9;
+}
+
+
+.card-number {
+    margin-top: 25px;
+    font-size: 21px;
+    letter-spacing: 2px;
+}
+
+
+.card-bottom {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 25px;
+}
+
+
+.card-bottom small {
+    display: block;
+    font-size: 9px;
+    opacity: .75;
+    margin-bottom: 5px;
+}
+
+
+.card-bottom strong {
+    font-size: 12px;
+}
+
+
+.card-details {
+    background: #fafafa;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+
+.card-detail-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+}
+
+
+.status {
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+
+.status.active {
+    background: #dcfce7;
+}
+
+
+.status.blocked {
+    background: #fee2e2;
+}
+
+
+.status.expired {
+    background: #fef3c7;
+}
+
+
+.card-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+
+.card-actions a {
+    flex: 1;
+    text-align: center;
+    padding: 10px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+.block-card-btn {
+    background: #fee2e2;
+}
+
+
+.activate-card-btn {
+    background: #dcfce7;
+}
+
+
+.view-card-btn {
+    background: #e8f0ff;
+}
+
+
+.empty-card {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 60px 20px;
+}
+
+
+.empty-icon {
+    font-size: 50px;
+    margin-bottom: 15px;
+}
+
+
+.empty-card h3 {
+    margin-bottom: 8px;
+}
+
+
+.empty-card p {
+    margin-bottom: 20px;
+}
+
+
+.add-card-empty {
+    display: inline-block;
+    padding: 11px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+
+@media (max-width: 900px) {
+
+    .summary-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .cards-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .cards-page {
+        padding: 15px;
+    }
+
+    .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+}

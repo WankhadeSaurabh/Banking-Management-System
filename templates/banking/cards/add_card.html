@@ -1,0 +1,236 @@
+{% extends 'banking/base.html' %}
+{% load static %}
+
+{% block title %}
+SecureBank - Add New Card
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/cards.css' %}">
+<link rel="stylesheet" href="{% static 'css/add_card.css' %}">
+{% endblock %}
+
+
+{% block content %}
+
+<div class="cards-page">
+
+    <div class="page-header">
+
+        <div>
+
+            <h1>Add New Card</h1>
+
+            <div class="breadcrumb">
+
+                <a href="{% url 'dashboard' %}">
+                    <i class="fa-solid fa-house"></i>
+                    Dashboard
+                </a>
+
+                <span>/</span>
+
+                <a href="{% url 'cards' %}">
+                    Cards
+                </a>
+
+                <span>/</span>
+
+                <span>Add New Card</span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    {% if messages %}
+
+        {% for message in messages %}
+
+            <div class="message {{ message.tags }}">
+                <i class="fa-solid fa-circle-info"></i>
+                {{ message }}
+            </div>
+
+        {% endfor %}
+
+    {% endif %}
+
+
+    <div class="payment-card">
+
+        <div class="card-heading">
+
+            <div class="heading-icon">
+                <i class="fa-solid fa-credit-card"></i>
+            </div>
+
+            <div>
+
+                <h2>Add New Card</h2>
+
+                <p>
+                    Create a new bank card for your active account.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+
+            <!-- ACCOUNT -->
+
+            <div class="form-group">
+
+                <label>
+                    Select Account
+                    <span>*</span>
+                </label>
+
+                <select name="account"
+                        class="form-control"
+                        required>
+
+                    <option value="">
+                        Select Account
+                    </option>
+
+                    {% for account in accounts %}
+
+                        <option value="{{ account.id }}">
+
+                            {{ account.account_number }}
+                            -
+                            {{ account.get_account_type_display }}
+
+                        </option>
+
+                    {% empty %}
+
+                        <option value="">
+                            No Active Account Found
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+
+            <!-- CARD TYPE -->
+
+            <div class="form-group">
+
+                <label>
+                    Card Type
+                    <span>*</span>
+                </label>
+
+                <select name="card_type"
+                        class="form-control"
+                        required>
+
+                    <option value="DEBIT">
+                        Debit Card
+                    </option>
+
+                    <option value="CREDIT">
+                        Credit Card
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- CARD HOLDER -->
+
+            <div class="form-group">
+
+                <label>
+                    Card Holder Name
+                    <span>*</span>
+                </label>
+
+                <input type="text"
+                       name="card_holder_name"
+                       class="form-control"
+                       placeholder="Enter card holder name"
+                       required>
+
+            </div>
+
+
+            <!-- EXPIRY -->
+
+            <div class="form-group">
+
+                <label>
+                    Expiry Date
+                    <span>*</span>
+                </label>
+
+                <input type="date"
+                       name="expiry_date"
+                       class="form-control"
+                       required>
+
+            </div>
+
+
+            <!-- SECURITY -->
+
+            <div class="secure-note">
+
+                <i class="fa-solid fa-shield-halved"></i>
+
+                <div>
+
+                    <strong>Secure Card Creation</strong>
+
+                    <p>
+                        Card number and CVV will be generated automatically.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- BUTTONS -->
+
+            <div class="form-buttons">
+
+                <a href="{% url 'cards' %}"
+                   class="cancel-button">
+
+                    Cancel
+
+                </a>
+
+                <button type="submit"
+                        class="pay-button">
+
+                    <i class="fa-solid fa-credit-card"></i>
+
+                    Create Card
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

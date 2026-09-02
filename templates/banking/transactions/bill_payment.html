@@ -1,0 +1,311 @@
+{% extends 'banking/base.html' %}
+{% load static %}
+
+{% block title %}
+SecureBank - Bill Payment
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/bill_payment.css' %}">
+{% endblock %}
+
+
+{% block content %}
+
+<div class="page-container">
+
+    <!-- PAGE HEADER -->
+    <div class="page-header">
+
+        <div>
+            <h1>Bill Payment</h1>
+
+            <div class="breadcrumb">
+                <a href="{% url 'dashboard' %}">
+                    <i class="fa-solid fa-house"></i>
+                    Dashboard
+                </a>
+
+                <span>/</span>
+
+                <span>Bill Payments</span>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- MESSAGES -->
+    {% if messages %}
+
+    {% for message in messages %}
+
+    <div class="message {{ message.tags }}">
+
+        <i class="fa-solid fa-circle-info"></i>
+
+        {{ message }}
+
+    </div>
+
+    {% endfor %}
+
+    {% endif %}
+
+
+    <!-- MAIN LAYOUT -->
+    <div class="payment-layout">
+
+
+        <!-- PAYMENT FORM -->
+        <div class="payment-card">
+
+            <div class="card-heading">
+
+                <div class="heading-icon">
+                    <i class="fa-solid fa-file-invoice-dollar"></i>
+                </div>
+
+                <div>
+                    <h2>Pay Your Bill</h2>
+
+                    <p>
+                        Make a secure bill payment from your bank account.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+
+                <!-- ACCOUNT -->
+                <div class="form-group">
+
+                    <label>
+                        Select Account
+                        <span>*</span>
+                    </label>
+
+                    {{ form.account }}
+
+                    {% if form.account.errors %}
+
+                    <div class="field-error">
+                        {{ form.account.errors }}
+                    </div>
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- BILL TYPE -->
+                <div class="form-group">
+
+                    <label>
+                        Bill Type
+                        <span>*</span>
+                    </label>
+
+                    {{ form.bill_type }}
+
+                    {% if form.bill_type.errors %}
+
+                    <div class="field-error">
+                        {{ form.bill_type.errors }}
+                    </div>
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- CONSUMER NUMBER -->
+                <div class="form-group">
+
+                    <label>
+                        Consumer Number
+                        <span>*</span>
+                    </label>
+
+                    {{ form.consumer_number }}
+
+                    {% if form.consumer_number.errors %}
+
+                    <div class="field-error">
+                        {{ form.consumer_number.errors }}
+                    </div>
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- AMOUNT -->
+                <div class="form-group">
+
+                    <label>
+                        Amount
+                        <span>*</span>
+                    </label>
+
+                    {{ form.amount }}
+
+                    {% if form.amount.errors %}
+
+                    <div class="field-error">
+                        {{ form.amount.errors }}
+                    </div>
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- REMARKS -->
+                <div class="form-group">
+
+                    <label>
+                        Remarks
+                        <small>(Optional)</small>
+                    </label>
+
+                    {{ form.remarks }}
+
+                </div>
+
+
+                <!-- SECURITY -->
+                <div class="secure-note">
+
+                    <i class="fa-solid fa-shield-halved"></i>
+
+                    <div>
+
+                        <strong>Secure Payment</strong>
+
+                        <p>
+                            Your payment is securely processed through
+                            SecureBank.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- BUTTONS -->
+                <div class="form-buttons">
+
+                    <a href="{% url 'dashboard' %}" class="cancel-button">
+
+                        Cancel
+
+                    </a>
+
+
+                    <button type="submit" class="pay-button">
+
+                        <i class="fa-solid fa-paper-plane"></i>
+
+                        Pay Bill
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+
+
+        <!-- RIGHT SIDE -->
+        <div class="info-card">
+
+            <div class="info-heading">
+
+                <i class="fa-solid fa-circle-info"></i>
+
+                <h2>Bill Payment</h2>
+
+            </div>
+
+
+            <div class="info-item">
+
+                <i class="fa-solid fa-bolt"></i>
+
+                <div>
+
+                    <strong>Fast & Easy</strong>
+
+                    <p>
+                        Pay your bills quickly without visiting
+                        the service provider.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="info-item">
+
+                <i class="fa-solid fa-shield-halved"></i>
+
+                <div>
+
+                    <strong>Secure</strong>
+
+                    <p>
+                        Your payment information is securely processed.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="info-item">
+
+                <i class="fa-solid fa-clock"></i>
+
+                <div>
+
+                    <strong>24 × 7</strong>
+
+                    <p>
+                        Make bill payments anytime from your account.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            {% if accounts %}
+
+            <div class="account-box">
+
+                <span>Available Accounts</span>
+
+                <strong>
+                    {{ accounts|length }}
+                </strong>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,889 @@
+{% extends "banking/base.html" %}
+
+{% block title %}
+SecureBank - Dashboard
+{% endblock %}
+
+
+{% block content %}
+
+
+<!-- ===================================================== -->
+<!-- TOP BAR -->
+<!-- ===================================================== -->
+
+<header class="topbar">
+
+    <div>
+
+        <h2>
+            Dashboard
+        </h2>
+
+        <p>
+            Manage your banking activities securely.
+        </p>
+
+    </div>
+
+
+    <div class="topbar-right">
+
+        <button class="notification">
+
+            <i class="fa-regular fa-bell"></i>
+
+            <span class="notification-dot"></span>
+
+        </button>
+
+
+        <div class="user-box">
+
+            <div class="user-avatar">
+
+                <i class="fa-solid fa-user"></i>
+
+            </div>
+
+            <div>
+
+                <strong>
+                    {{ request.user.get_full_name|default:request.user.username }}
+                </strong>
+
+                <small>
+                    Customer
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+
+<!-- ===================================================== -->
+<!-- WELCOME -->
+<!-- ===================================================== -->
+
+<section class="welcome-section">
+
+    <div>
+
+        <h1>
+            Welcome,
+            {{ request.user.get_full_name|default:request.user.username }}
+        </h1>
+
+        <p>
+            Here's your account overview and recent activity.
+        </p>
+
+    </div>
+
+</section>
+
+
+
+<!-- ===================================================== -->
+<!-- ACCOUNT OVERVIEW -->
+<!-- ===================================================== -->
+
+<section class="section">
+
+    <div class="section-title">
+
+        <h3>
+            Account Overview
+        </h3>
+
+    </div>
+
+
+    <div class="overview-grid">
+
+
+        <!-- TOTAL BALANCE -->
+
+        <div class="balance-card">
+
+            <div class="card-icon blue">
+
+                <i class="fa-solid fa-wallet"></i>
+
+            </div>
+
+            <div>
+
+                <span>
+                    Total Balance
+                </span>
+
+                <h2>
+                    ₹{{ total_balance|floatformat:2 }}
+                </h2>
+
+                <small>
+                    Across all active accounts
+                </small>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- SAVINGS -->
+
+        <div class="balance-card">
+
+            <div class="card-icon green">
+
+                <i class="fa-solid fa-piggy-bank"></i>
+
+            </div>
+
+            <div>
+
+                <span>
+                    Savings Account
+                </span>
+
+                <h2>
+                    ₹{{ savings_balance|floatformat:2 }}
+                </h2>
+
+                <small>
+                    Savings balance
+                </small>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- CURRENT -->
+
+        <div class="balance-card">
+
+            <div class="card-icon purple">
+
+                <i class="fa-solid fa-building-columns"></i>
+
+            </div>
+
+            <div>
+
+                <span>
+                    Current Account
+                </span>
+
+                <h2>
+                    ₹{{ current_balance|floatformat:2 }}
+                </h2>
+
+                <small>
+                    Current balance
+                </small>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ACTIVE ACCOUNTS -->
+
+        <div class="balance-card">
+
+            <div class="card-icon orange">
+
+                <i class="fa-solid fa-layer-group"></i>
+
+            </div>
+
+            <div>
+
+                <span>
+                    Active Accounts
+                </span>
+
+                <h2>
+                    {{ account_count }}
+                </h2>
+
+                <small>
+                    Active bank accounts
+                </small>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- ===================================================== -->
+<!-- QUICK ACTIONS -->
+<!-- ===================================================== -->
+
+<section class="section">
+
+    <div class="section-title">
+
+        <h3>
+            Quick Actions
+        </h3>
+
+    </div>
+
+
+    <div class="quick-actions">
+
+
+        <!-- CREATE ACCOUNT -->
+
+        <a href="{% url 'create_account' %}" class="quick-action">
+
+            <div class="quick-icon blue">
+
+                <i class="fa-solid fa-plus"></i>
+
+            </div>
+
+            <span>
+                Create Account
+            </span>
+
+        </a>
+
+
+
+        <!-- FUND TRANSFER -->
+
+        <a href="{% url 'fund_transfer' %}" class="quick-action">
+
+            <div class="quick-icon blue">
+
+                <i class="fa-solid fa-money-bill-transfer"></i>
+
+            </div>
+
+            <span>
+                Fund Transfer
+            </span>
+
+        </a>
+
+
+
+        <!-- ADD BENEFICIARY -->
+
+        <a href="{% url 'add_beneficiary' %}" class="quick-action">
+
+            <div class="quick-icon green">
+
+                <i class="fa-solid fa-user-plus"></i>
+
+            </div>
+
+            <span>
+                Add Beneficiary
+            </span>
+
+        </a>
+
+
+
+        <!-- BILL PAYMENT -->
+
+        <a href="{% url 'bill_payment' %}" class="quick-action">
+
+            <div class="quick-icon purple">
+
+                <i class="fa-solid fa-file-invoice-dollar"></i>
+
+            </div>
+
+            <span>
+                Bill Payment
+            </span>
+
+        </a>
+
+
+
+        <!-- VIEW STATEMENT -->
+
+        <a href="{% url 'view_statement' %}" class="quick-action">
+
+            <div class="quick-icon orange">
+
+                <i class="fa-solid fa-file-lines"></i>
+
+            </div>
+
+            <span>
+                View Statement
+            </span>
+
+        </a>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- ===================================================== -->
+<!-- ACCOUNTS + SUMMARY -->
+<!-- ===================================================== -->
+
+<section class="dashboard-columns">
+
+
+    <!-- MY ACCOUNTS -->
+
+    <div class="panel">
+
+
+        <div class="panel-header">
+
+            <h3>
+                My Accounts
+            </h3>
+
+
+            <div>
+
+                <span class="count-badge">
+                    {{ account_count }} Accounts
+                </span>
+
+
+                <a href="{% url 'my_accounts' %}" class="view-all">
+
+                    View All
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="accounts-list">
+
+
+            {% for account in accounts %}
+
+
+            <div class="account-row">
+
+
+                <div class="account-info">
+
+
+                    <div class="account-icon">
+
+
+                        {% if account.account_type == "SAVINGS" %}
+
+                        <i class="fa-solid fa-piggy-bank"></i>
+
+                        {% elif account.account_type == "CURRENT" %}
+
+                        <i class="fa-solid fa-building-columns"></i>
+
+                        {% elif account.account_type == "FIXED" %}
+
+                        <i class="fa-solid fa-vault"></i>
+
+                        {% elif account.account_type == "RECURRING" %}
+
+                        <i class="fa-solid fa-coins"></i>
+
+                        {% else %}
+
+                        <i class="fa-solid fa-wallet"></i>
+
+                        {% endif %}
+
+
+                    </div>
+
+
+                    <div>
+
+                        <strong>
+                            {{ account.get_account_type_display }}
+                        </strong>
+
+                        <small>
+                            A/C {{ account.account_number }}
+                        </small>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <div class="account-balance">
+
+                    <strong>
+                        ₹{{ account.balance|floatformat:2 }}
+                    </strong>
+
+                    <span class="active-status">
+                        {{ account.get_status_display }}
+                    </span>
+
+                </div>
+
+
+            </div>
+
+
+            {% empty %}
+
+
+            <div class="empty-state">
+
+                <i class="fa-solid fa-wallet"></i>
+
+                <p>
+                    No bank accounts found.
+                </p>
+
+
+                <a href="{% url 'create_account' %}" class="btn btn-primary">
+
+                    <i class="fa-solid fa-plus"></i>
+
+                    Create Your First Account
+
+                </a>
+
+            </div>
+
+
+            {% endfor %}
+
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- ACCOUNT SUMMARY -->
+
+    <div class="panel">
+
+
+        <div class="panel-header">
+
+            <h3>
+                Account Summary
+            </h3>
+
+        </div>
+
+
+        <div class="summary-list">
+
+
+            <div class="summary-item">
+
+                <span>
+
+                    <i class="dot blue-dot"></i>
+
+                    Savings Account
+
+                </span>
+
+                <strong>
+                    ₹{{ savings_balance|floatformat:2 }}
+                </strong>
+
+            </div>
+
+
+
+            <div class="summary-item">
+
+                <span>
+
+                    <i class="dot green-dot"></i>
+
+                    Current Account
+
+                </span>
+
+                <strong>
+                    ₹{{ current_balance|floatformat:2 }}
+                </strong>
+
+            </div>
+
+
+
+            <div class="summary-item">
+
+                <span>
+
+                    <i class="dot purple-dot"></i>
+
+                    Fixed Deposit
+
+                </span>
+
+                <strong>
+                    ₹{{ fixed_balance|floatformat:2 }}
+                </strong>
+
+            </div>
+
+
+
+            <div class="summary-item">
+
+                <span>
+
+                    <i class="dot orange-dot"></i>
+
+                    Recurring Deposit
+
+                </span>
+
+                <strong>
+                    ₹{{ recurring_balance|floatformat:2 }}
+                </strong>
+
+            </div>
+
+
+
+            <div class="summary-total">
+
+                <span>
+                    Total Balance
+                </span>
+
+                <strong>
+                    ₹{{ total_balance|floatformat:2 }}
+                </strong>
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+</section>
+
+
+
+<!-- ===================================================== -->
+<!-- RECENT TRANSACTIONS -->
+<!-- ===================================================== -->
+
+<section class="section">
+
+
+    <div class="panel transaction-panel">
+
+
+        <div class="panel-header">
+
+
+            <div>
+
+                <h3>
+                    Recent Transactions
+                </h3>
+
+                <p>
+                    Your latest banking activity
+                </p>
+
+            </div>
+
+
+            <a href="#" class="view-all">
+
+                View All Transactions
+
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </a>
+
+
+        </div>
+
+
+
+        <div class="table-responsive">
+
+
+            <table class="transaction-table">
+
+
+                <thead>
+
+                    <tr>
+
+                        <th>Date</th>
+
+                        <th>Description</th>
+
+                        <th>Account</th>
+
+                        <th>Type</th>
+
+                        <th>Amount</th>
+
+                        <th>Balance</th>
+
+                        <th>Status</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+
+                    {% for transaction in recent_transactions %}
+
+
+                    <tr>
+
+
+                        <td>
+                            {{ transaction.created_at|date:"d M Y" }}
+                        </td>
+
+
+                        <td>
+
+                            <strong>
+                                {{ transaction.description|default:"Transaction" }}
+                            </strong>
+
+                        </td>
+
+
+                        <td>
+                            {{ transaction.account.account_number }}
+                        </td>
+
+
+                        <td>
+                            {{ transaction.get_transaction_type_display }}
+                        </td>
+
+
+                        <td>
+
+                            {% if transaction.transaction_type == "CREDIT" %}
+                            <span class="credit">
+                                +₹{{ transaction.amount|floatformat:2 }}
+                            </span>
+
+                            {% elif transaction.transaction_type == "DEPOSIT" %}
+                            <span class="credit">
+                                +₹{{ transaction.amount|floatformat:2 }}
+                            </span>
+
+                            {% elif transaction.transaction_type == "WITHDRAW" %}
+                            <span class="debit">
+                                -₹{{ transaction.amount|floatformat:2 }}
+                            </span>
+
+                            {% elif transaction.transaction_type == "TRANSFER" %}
+                            <span class="debit">
+                                -₹{{ transaction.amount|floatformat:2 }}
+                            </span>
+
+                            {% elif transaction.transaction_type == "BILL_PAYMENT" %}
+                            <span class="debit">
+                                -₹{{ transaction.amount|floatformat:2 }}
+                            </span>
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <td>
+                            ₹{{ transaction.balance_after|floatformat:2 }}
+                        </td>
+
+
+                        <td>
+
+
+                            {% if transaction.status == "SUCCESS" %}
+
+                            <span class="status success">
+                                Success
+                            </span>
+
+                            {% elif transaction.status == "PENDING" %}
+
+                            <span class="status pending">
+                                Pending
+                            </span>
+
+                            {% elif transaction.status == "FAILED" %}
+
+                            <span class="status failed">
+                                Failed
+                            </span>
+
+                            {% else %}
+
+                            <span class="status">
+                                {{ transaction.get_status_display }}
+                            </span>
+
+                            {% endif %}
+
+
+                        </td>
+
+
+                    </tr>
+
+
+                    {% empty %}
+
+
+                    <tr>
+
+                        <td colspan="7">
+
+                            <div class="empty-transaction">
+
+                                <i class="fa-solid fa-receipt"></i>
+
+                                <p>
+                                    No transactions found.
+                                </p>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+
+                    {% endfor %}
+
+
+                </tbody>
+
+
+            </table>
+
+
+        </div>
+
+
+    </div>
+
+
+</section>
+
+
+
+<!-- ===================================================== -->
+<!-- FOOTER INFO -->
+<!-- ===================================================== -->
+
+<section class="bottom-info">
+
+
+    <div class="info-card">
+
+        <i class="fa-solid fa-users"></i>
+
+        <div>
+
+            <span>
+                Beneficiaries
+            </span>
+
+            <strong>
+                {{ beneficiary_count }}
+            </strong>
+
+        </div>
+
+    </div>
+
+
+
+    <div class="info-card">
+
+        <i class="fa-solid fa-shield-halved"></i>
+
+        <div>
+
+            <span>
+                Banking Security
+            </span>
+
+            <strong>
+                Secure
+            </strong>
+
+        </div>
+
+    </div>
+
+
+
+    <div class="info-card">
+
+        <i class="fa-solid fa-clock"></i>
+
+        <div>
+
+            <span>
+                Banking Access
+            </span>
+
+            <strong>
+                24/7
+            </strong>
+
+        </div>
+
+    </div>
+
+
+</section>
+
+
+{% endblock %}

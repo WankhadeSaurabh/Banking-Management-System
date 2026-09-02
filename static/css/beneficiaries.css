@@ -1,0 +1,527 @@
+* {
+    box-sizing: border-box;
+}
+
+
+/* ================= PAGE ================= */
+
+.beneficiaries-page {
+    padding: 25px;
+    background: #f7f9fc;
+    min-height: calc(100vh - 0px);
+}
+
+
+/* ================= HEADER ================= */
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+
+.page-header h1 {
+    margin: 0 0 8px;
+    font-size: 27px;
+    color: #102044;
+}
+
+
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: #687890;
+}
+
+
+.breadcrumb a {
+    color: #0868ee;
+    text-decoration: none;
+}
+
+
+/* ================= ADD BUTTON ================= */
+
+.add-beneficiary-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 11px 18px;
+
+    background: #0868ee;
+    color: white;
+
+    border-radius: 6px;
+
+    text-decoration: none;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+.add-beneficiary-btn:hover {
+    background: #075dcc;
+}
+
+
+/* ================= MESSAGE ================= */
+
+.message {
+    padding: 13px 16px;
+    margin-bottom: 18px;
+
+    border-radius: 7px;
+
+    font-size: 13px;
+}
+
+
+.message.success {
+    background: #eaf7ed;
+    color: #19833d;
+    border: 1px solid #bfe6c9;
+}
+
+
+.message.error {
+    background: #fff0f0;
+    color: #dc2626;
+    border: 1px solid #f1bcbc;
+}
+
+
+/* ================= SUMMARY ================= */
+
+.summary-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+
+    margin-bottom: 22px;
+}
+
+
+.summary-card {
+    background: white;
+
+    border: 1px solid #e3e8ef;
+    border-radius: 8px;
+
+    padding: 20px;
+
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    box-shadow: 0 2px 8px rgba(20, 40, 70, .04);
+}
+
+
+.summary-icon {
+    width: 45px;
+    height: 45px;
+
+    border-radius: 8px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 19px;
+}
+
+
+.summary-icon.blue {
+    background: #edf4ff;
+    color: #0868ee;
+}
+
+
+.summary-icon.green {
+    background: #ecf9f0;
+    color: #159447;
+}
+
+
+.summary-icon.purple {
+    background: #f1edff;
+    color: #7045d6;
+}
+
+
+.summary-card span {
+    display: block;
+
+    color: #718096;
+
+    font-size: 12px;
+
+    margin-bottom: 5px;
+}
+
+
+.summary-card strong {
+    display: block;
+
+    color: #102044;
+
+    font-size: 21px;
+}
+
+
+/* ================= MAIN CARD ================= */
+
+.beneficiaries-card {
+    background: white;
+
+    border: 1px solid #e3e8ef;
+
+    border-radius: 8px;
+
+    box-shadow: 0 2px 8px rgba(20, 40, 70, .04);
+
+    overflow: hidden;
+}
+
+
+/* ================= CARD TOP ================= */
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 22px;
+
+    border-bottom: 1px solid #edf0f4;
+}
+
+
+.card-top h2 {
+    margin: 0 0 5px;
+
+    font-size: 17px;
+
+    color: #102044;
+}
+
+
+.card-top p {
+    margin: 0;
+
+    font-size: 12px;
+
+    color: #728097;
+}
+
+
+/* ================= SEARCH ================= */
+
+.search-beneficiary {
+    position: relative;
+
+    width: 280px;
+}
+
+
+.search-beneficiary input {
+    width: 100%;
+
+    padding: 11px 40px 11px 13px;
+
+    border: 1px solid #d8e0ea;
+
+    border-radius: 6px;
+
+    outline: none;
+
+    font-size: 13px;
+}
+
+
+.search-beneficiary input:focus {
+    border-color: #0868ee;
+}
+
+
+.search-beneficiary i {
+    position: absolute;
+
+    right: 13px;
+    top: 12px;
+
+    color: #728097;
+}
+
+
+/* ================= TABLE ================= */
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+
+table {
+    width: 100%;
+
+    border-collapse: collapse;
+
+    min-width: 850px;
+}
+
+
+thead {
+    background: #f8fafc;
+}
+
+
+th {
+    padding: 14px 18px;
+
+    text-align: left;
+
+    font-size: 11px;
+
+    color: #64748b;
+
+    font-weight: 600;
+
+    text-transform: uppercase;
+
+    border-bottom: 1px solid #e5eaf1;
+}
+
+
+td {
+    padding: 16px 18px;
+
+    font-size: 13px;
+
+    color: #334155;
+
+    border-bottom: 1px solid #edf0f4;
+}
+
+
+tbody tr:hover {
+    background: #fafcff;
+}
+
+
+/* ================= BENEFICIARY ================= */
+
+.beneficiary-info {
+    display: flex;
+    align-items: center;
+
+    gap: 11px;
+}
+
+
+.beneficiary-avatar {
+    width: 40px;
+    height: 40px;
+
+    border-radius: 50%;
+
+    background: #eee7ff;
+
+    color: #7045d6;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-weight: 700;
+
+    font-size: 13px;
+}
+
+
+.beneficiary-info strong {
+    display: block;
+
+    color: #102044;
+
+    font-size: 13px;
+}
+
+
+.beneficiary-info small {
+    display: block;
+
+    margin-top: 4px;
+
+    color: #7b899d;
+
+    font-size: 11px;
+}
+
+
+/* ================= ACTIONS ================= */
+
+.action-buttons {
+    display: flex;
+    gap: 7px;
+}
+
+
+.action-btn {
+    width: 32px;
+    height: 32px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 5px;
+
+    text-decoration: none;
+
+    font-size: 12px;
+}
+
+
+.view-btn {
+    background: #edf4ff;
+    color: #0868ee;
+}
+
+
+.delete-btn {
+    background: #fff0f0;
+    color: #dc2626;
+}
+
+
+.view-btn:hover {
+    background: #dceaff;
+}
+
+
+.delete-btn:hover {
+    background: #ffe0e0;
+}
+
+
+/* ================= EMPTY ================= */
+
+.empty-state {
+    padding: 55px 20px;
+
+    text-align: center;
+}
+
+
+.empty-icon {
+    width: 65px;
+    height: 65px;
+
+    margin: 0 auto 15px;
+
+    border-radius: 50%;
+
+    background: #edf4ff;
+
+    color: #0868ee;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 25px;
+}
+
+
+.empty-state h3 {
+    margin: 0 0 8px;
+
+    font-size: 16px;
+
+    color: #203653;
+}
+
+
+.empty-state p {
+    margin: 0 0 18px;
+
+    color: #7b899d;
+
+    font-size: 13px;
+}
+
+
+.empty-add-btn {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    padding: 10px 17px;
+
+    background: #0868ee;
+
+    color: white;
+
+    border-radius: 6px;
+
+    text-decoration: none;
+
+    font-size: 12px;
+
+    font-weight: 600;
+}
+
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 900px) {
+
+    .summary-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .card-top {
+        align-items: flex-start;
+
+        gap: 15px;
+
+        flex-direction: column;
+    }
+
+    .search-beneficiary {
+        width: 100%;
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .beneficiaries-page {
+        padding: 15px;
+    }
+
+    .page-header {
+        align-items: flex-start;
+
+        gap: 15px;
+
+        flex-direction: column;
+    }
+
+    .add-beneficiary-btn {
+        width: 100%;
+
+        justify-content: center;
+    }
+
+}

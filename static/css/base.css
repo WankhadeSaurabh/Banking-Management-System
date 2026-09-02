@@ -1,0 +1,653 @@
+/* =========================================================
+   SECUREBANK - COMMON DASHBOARD / ACCOUNT CSS
+   ========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f4f7fb;
+    color: #17233c;
+}
+
+/* =========================================================
+   SIDEBAR
+   ========================================================= */
+
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 264px;
+    height: 100vh;
+
+    background: #062b57;
+    color: #ffffff;
+
+    overflow-y: auto;
+    z-index: 1000;
+}
+
+.brand {
+    height: 88px;
+    padding: 18px 20px;
+
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.brand-icon {
+    width: 44px;
+    height: 44px;
+
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #1677ff;
+    color: white;
+
+    font-size: 22px;
+}
+
+.brand h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 3px;
+}
+
+.brand small {
+    color: #c9d7ea;
+    font-size: 11px;
+}
+
+/* =========================================================
+   SIDEBAR MENU
+   ========================================================= */
+
+.sidebar-menu {
+    padding: 20px 14px;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    width: 100%;
+    min-height: 48px;
+
+    padding: 12px 15px;
+    margin-bottom: 5px;
+
+    color: #e7eef8;
+    text-decoration: none;
+
+    border-radius: 7px;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    transition: all 0.2s ease;
+}
+
+.menu-item i {
+    width: 20px;
+    text-align: center;
+    font-size: 16px;
+}
+
+.menu-item:hover {
+    background: rgba(255,255,255,0.10);
+    color: #ffffff;
+}
+
+.menu-item.active {
+    background: #0969f6;
+    color: #ffffff;
+    box-shadow: 0 5px 15px rgba(0, 70, 180, 0.25);
+}
+
+.menu-item.logout {
+    margin-top: 18px;
+    color: #ffb4b4;
+}
+
+.menu-item.logout:hover {
+    background: rgba(255, 70, 70, 0.12);
+    color: #ffffff;
+}
+
+/* =========================================================
+   MAIN CONTENT
+   ========================================================= */
+
+.main-content {
+    margin-left: 264px;
+    min-height: 100vh;
+
+    background: #f4f7fb;
+}
+
+/* =========================================================
+   TOPBAR
+   ========================================================= */
+
+.topbar {
+    min-height: 88px;
+
+    padding: 18px 30px;
+
+    background: #ffffff;
+
+    border-bottom: 1px solid #e5eaf1;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.topbar h2 {
+    font-size: 24px;
+    font-weight: 700;
+    color: #14213d;
+
+    margin: 0;
+}
+
+.topbar p {
+    margin-top: 5px;
+    margin-bottom: 0;
+
+    font-size: 13px;
+    color: #718096;
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+/* =========================================================
+   NOTIFICATION
+   ========================================================= */
+
+.notification {
+    position: relative;
+
+    border: none;
+    background: transparent;
+
+    font-size: 21px;
+    color: #52627a;
+
+    cursor: pointer;
+}
+
+.notification-dot {
+    position: absolute;
+
+    top: -2px;
+    right: -3px;
+
+    width: 8px;
+    height: 8px;
+
+    border-radius: 50%;
+    background: #e53935;
+}
+
+/* =========================================================
+   USER BOX
+   ========================================================= */
+
+.user-box {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.user-avatar {
+    width: 42px;
+    height: 42px;
+
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #e8f1ff;
+    color: #0868ee;
+
+    font-size: 17px;
+}
+
+.user-box strong {
+    display: block;
+
+    font-size: 13px;
+    color: #16233c;
+}
+
+.user-box small {
+    display: block;
+
+    margin-top: 3px;
+
+    font-size: 11px;
+    color: #78869a;
+}
+
+/* =========================================================
+   PAGE CONTENT
+   ========================================================= */
+
+.page-content {
+    padding: 30px;
+}
+
+/* =========================================================
+   CREATE ACCOUNT PAGE
+   ========================================================= */
+
+.create-account-header {
+    margin-bottom: 25px;
+}
+
+.create-account-header h1 {
+    font-size: 30px;
+    font-weight: 700;
+
+    color: #14213d;
+
+    margin-bottom: 7px;
+}
+
+.create-account-header p {
+    color: #718096;
+    font-size: 14px;
+}
+
+/* =========================================================
+   FORM PANEL
+   ========================================================= */
+
+.account-form-panel {
+    max-width: 850px;
+
+    background: #ffffff;
+
+    border: 1px solid #e4e9f0;
+
+    border-radius: 12px;
+
+    padding: 28px;
+
+    box-shadow: 0 4px 15px rgba(25, 50, 80, 0.05);
+}
+
+.account-form-header {
+    padding-bottom: 18px;
+    margin-bottom: 22px;
+
+    border-bottom: 1px solid #edf0f5;
+}
+
+.account-form-header h3 {
+    font-size: 19px;
+    font-weight: 700;
+
+    color: #17233c;
+}
+
+.account-form-header p {
+    margin-top: 5px;
+
+    font-size: 13px;
+    color: #7a8799;
+}
+
+/* =========================================================
+   FORM
+   ========================================================= */
+
+.account-form {
+    width: 100%;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+
+    margin-bottom: 7px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    color: #293750;
+}
+
+.form-control {
+    width: 100%;
+
+    height: 46px;
+
+    padding: 10px 13px;
+
+    border: 1px solid #d5dce7;
+    border-radius: 7px;
+
+    background: #ffffff;
+
+    color: #27364f;
+
+    font-size: 14px;
+
+    outline: none;
+
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-control:focus {
+    border-color: #1677ff;
+
+    box-shadow: 0 0 0 3px rgba(22,119,255,0.10);
+}
+
+select.form-control {
+    cursor: pointer;
+}
+
+textarea.form-control {
+    min-height: 100px;
+    resize: vertical;
+}
+
+/* Django form as_p support */
+
+.account-form p {
+    margin-bottom: 20px;
+}
+
+.account-form p label {
+    display: block;
+
+    margin-bottom: 7px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    color: #293750;
+}
+
+.account-form p input,
+.account-form p select,
+.account-form p textarea {
+    width: 100%;
+
+    min-height: 46px;
+
+    padding: 10px 13px;
+
+    border: 1px solid #d5dce7;
+    border-radius: 7px;
+
+    background: #ffffff;
+
+    color: #27364f;
+
+    font-size: 14px;
+
+    outline: none;
+}
+
+.account-form p input:focus,
+.account-form p select:focus,
+.account-form p textarea:focus {
+    border-color: #1677ff;
+
+    box-shadow: 0 0 0 3px rgba(22,119,255,0.10);
+}
+
+.account-form p textarea {
+    min-height: 100px;
+}
+
+/* =========================================================
+   HELP TEXT
+   ========================================================= */
+
+.helptext {
+    display: block;
+
+    margin-top: 5px;
+
+    font-size: 11px;
+
+    color: #8793a5;
+}
+
+/* =========================================================
+   ERRORS
+   ========================================================= */
+
+.errorlist {
+    list-style: none;
+
+    margin: 5px 0 8px;
+
+    padding: 0;
+
+    color: #dc3545;
+
+    font-size: 12px;
+}
+
+/* =========================================================
+   BUTTONS
+   ========================================================= */
+
+.form-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-top: 25px;
+
+    padding-top: 20px;
+
+    border-top: 1px solid #edf0f5;
+}
+
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    min-height: 44px;
+
+    padding: 10px 20px;
+
+    border: none;
+    border-radius: 7px;
+
+    background: #0869f5;
+    color: #ffffff;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition: background 0.2s ease;
+}
+
+.btn-primary:hover {
+    background: #0058d6;
+    color: #ffffff;
+}
+
+.btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    min-height: 44px;
+
+    padding: 10px 20px;
+
+    border: 1px solid #d7dee9;
+    border-radius: 7px;
+
+    background: #ffffff;
+    color: #43516a;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    text-decoration: none;
+
+    cursor: pointer;
+}
+
+.btn-secondary:hover {
+    background: #f5f7fa;
+    color: #17233c;
+}
+
+/* =========================================================
+   SECURITY INFO
+   ========================================================= */
+
+.security-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-top: 22px;
+
+    padding: 14px 16px;
+
+    border: 1px solid #d8f0df;
+    border-radius: 8px;
+
+    background: #f2fbf5;
+
+    color: #198754;
+}
+
+.security-box i {
+    font-size: 18px;
+}
+
+.security-box strong {
+    display: block;
+
+    font-size: 13px;
+}
+
+.security-box span {
+    display: block;
+
+    margin-top: 3px;
+
+    font-size: 11px;
+    color: #5d8b69;
+}
+
+/* =========================================================
+   DASHBOARD COMMON PANELS
+   ========================================================= */
+
+.panel {
+    background: #ffffff;
+
+    border: 1px solid #e4e9f0;
+
+    border-radius: 11px;
+
+    box-shadow: 0 3px 12px rgba(25, 50, 80, 0.04);
+}
+
+.panel-header {
+    padding: 20px 22px;
+
+    border-bottom: 1px solid #edf0f5;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.panel-header h3 {
+    margin: 0;
+
+    font-size: 17px;
+    font-weight: 700;
+
+    color: #17233c;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1000px) {
+
+    .sidebar {
+        width: 220px;
+    }
+
+    .main-content {
+        margin-left: 220px;
+    }
+
+    .page-content {
+        padding: 22px;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .sidebar {
+        width: 0;
+        overflow: hidden;
+    }
+
+    .main-content {
+        margin-left: 0;
+    }
+
+    .topbar {
+        padding: 15px 18px;
+    }
+
+    .page-content {
+        padding: 18px;
+    }
+
+    .account-form-panel {
+        max-width: 100%;
+        padding: 20px;
+    }
+}

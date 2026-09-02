@@ -1,0 +1,475 @@
+{% extends 'banking/base.html' %}
+{% load static %}
+
+{% block title %}
+SecureBank - Deposit
+{% endblock %}
+
+
+{% block extra_css %}
+
+<link rel="stylesheet"
+      href="{% static 'css/deposit.css' %}">
+
+{% endblock %}
+
+
+
+{% block content %}
+
+
+<!-- ================= PAGE HEADER ================= -->
+
+<section class="page-header">
+
+    <div>
+
+        <h1>
+            Deposit Money
+        </h1>
+
+        <div class="breadcrumb">
+
+            <a href="{% url 'dashboard' %}">
+
+                <i class="fa-solid fa-house"></i>
+
+                Dashboard
+
+            </a>
+
+            <span>/</span>
+
+            <span>Transactions</span>
+
+            <span>/</span>
+
+            <span>Deposit</span>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= MESSAGES ================= -->
+
+{% if messages %}
+
+    {% for message in messages %}
+
+        <div class="message {{ message.tags }}">
+
+            <i class="fa-solid fa-circle-info"></i>
+
+            {{ message }}
+
+        </div>
+
+    {% endfor %}
+
+{% endif %}
+
+
+
+<!-- ================= MAIN DEPOSIT AREA ================= -->
+
+<section class="deposit-layout">
+
+
+    <!-- ================= DEPOSIT FORM ================= -->
+
+    <div class="deposit-card">
+
+
+        <div class="section-heading">
+
+            <div class="heading-icon">
+
+                <i class="fa-solid fa-money-bill-trend-up"></i>
+
+            </div>
+
+            <div>
+
+                <h2>
+                    Deposit Money
+                </h2>
+
+                <p>
+                    Add money to your bank account
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+
+
+            <!-- ACCOUNT -->
+
+            <div class="form-group">
+
+                <label for="account">
+
+                    Select Account
+
+                    <span>*</span>
+
+                </label>
+
+
+                {% if accounts %}
+
+                <select name="account"
+                        id="account"
+                        required>
+
+                    <option value="">
+                        Select an account
+                    </option>
+
+
+                    {% for account in accounts %}
+
+                    <option value="{{ account.id }}">
+
+                        {{ account.get_account_type_display }}
+
+                        -
+
+                        {{ account.account_number }}
+
+                        -
+
+                        ₹{{ account.balance|floatformat:2 }}
+
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+                {% else %}
+
+                <div class="no-account">
+
+                    <i class="fa-solid fa-circle-exclamation"></i>
+
+                    No active bank account available.
+
+                </div>
+
+                {% endif %}
+
+            </div>
+
+
+
+            <!-- AMOUNT -->
+
+            <div class="form-group">
+
+                <label for="amount">
+
+                    Deposit Amount
+
+                    <span>*</span>
+
+                </label>
+
+
+                <div class="amount-input">
+
+                    <span>₹</span>
+
+                    <input type="number"
+                           name="amount"
+                           id="amount"
+                           placeholder="Enter amount"
+                           min="1"
+                           step="0.01"
+                           required>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- QUICK AMOUNT -->
+
+            <div class="form-group">
+
+                <label>
+                    Quick Amount
+                </label>
+
+
+                <div class="quick-amounts">
+
+                    <button type="button"
+                            class="quick-amount"
+                            data-amount="1000">
+
+                        ₹1,000
+
+                    </button>
+
+
+                    <button type="button"
+                            class="quick-amount"
+                            data-amount="5000">
+
+                        ₹5,000
+
+                    </button>
+
+
+                    <button type="button"
+                            class="quick-amount"
+                            data-amount="10000">
+
+                        ₹10,000
+
+                    </button>
+
+
+                    <button type="button"
+                            class="quick-amount"
+                            data-amount="50000">
+
+                        ₹50,000
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- DESCRIPTION -->
+
+            <div class="form-group">
+
+                <label for="description">
+
+                    Description
+
+                    <small>
+                        (Optional)
+                    </small>
+
+                </label>
+
+
+                <textarea name="description"
+                          id="description"
+                          rows="4"
+                          placeholder="Enter deposit description..."></textarea>
+
+            </div>
+
+
+
+            <!-- SECURITY -->
+
+            <div class="secure-note">
+
+                <i class="fa-solid fa-shield-halved"></i>
+
+                <div>
+
+                    <strong>
+                        Secure Transaction
+                    </strong>
+
+                    <p>
+                        Your deposit will be securely recorded
+                        in your account.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- BUTTONS -->
+
+            <div class="form-buttons">
+
+                <a href="{% url 'dashboard' %}"
+                   class="cancel-button">
+
+                    Cancel
+
+                </a>
+
+
+                {% if accounts %}
+
+                <button type="submit"
+                        class="deposit-button">
+
+                    <i class="fa-solid fa-money-bill-transfer"></i>
+
+                    Deposit Money
+
+                </button>
+
+                {% endif %}
+
+            </div>
+
+
+        </form>
+
+    </div>
+
+
+
+    <!-- ================= INFORMATION CARD ================= -->
+
+    <div class="info-card">
+
+
+        <div class="info-heading">
+
+            <div class="info-icon">
+
+                <i class="fa-solid fa-circle-info"></i>
+
+            </div>
+
+            <h2>
+                Deposit Information
+            </h2>
+
+        </div>
+
+
+
+        <div class="info-item">
+
+            <div class="info-number">
+                1
+            </div>
+
+            <div>
+
+                <strong>
+                    Select Account
+                </strong>
+
+                <p>
+                    Choose the active bank account
+                    where you want to deposit money.
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="info-item">
+
+            <div class="info-number">
+                2
+            </div>
+
+            <div>
+
+                <strong>
+                    Enter Amount
+                </strong>
+
+                <p>
+                    Enter the amount you want to
+                    deposit into your account.
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="info-item">
+
+            <div class="info-number">
+                3
+            </div>
+
+            <div>
+
+                <strong>
+                    Confirm Deposit
+                </strong>
+
+                <p>
+                    Click Deposit Money to complete
+                    the transaction.
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="important-note">
+
+            <i class="fa-solid fa-lightbulb"></i>
+
+            <div>
+
+                <strong>
+                    Important
+                </strong>
+
+                <p>
+                    Please verify the selected account
+                    and amount before submitting.
+                </p>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+{% endblock %}
+{% block extra_js %}
+
+<script>
+
+    const amountInput = document.getElementById("amount");
+
+    document.querySelectorAll(".quick-amount").forEach(button => {
+
+        button.addEventListener("click", function () {
+
+            amountInput.value = this.dataset.amount;
+
+        });
+
+    });
+
+</script>
+
+{% endblock %}

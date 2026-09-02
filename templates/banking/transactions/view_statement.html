@@ -1,0 +1,359 @@
+{% extends 'banking/base.html' %}
+{% load static %}
+
+{% block title %}
+SecureBank - Account Statement
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/view_statement.css' %}">
+{% endblock %}
+
+
+{% block content %}
+
+<div class="statement-page">
+
+    <!-- PAGE HEADER -->
+    <div class="page-header">
+
+        <div>
+
+            <h1>Account Statement</h1>
+
+            <div class="breadcrumb">
+
+                <a href="{% url 'dashboard' %}">
+                    <i class="fa-solid fa-house"></i>
+                    Dashboard
+                </a>
+
+                <span>/</span>
+
+                <span>View Statement</span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- SUMMARY -->
+    <div class="summary-cards">
+
+        <div class="summary-card">
+
+            <div class="summary-icon blue">
+                <i class="fa-solid fa-receipt"></i>
+            </div>
+
+            <div>
+                <span>Total Transactions</span>
+
+                <strong>
+                    {{ transactions|length }}
+                </strong>
+            </div>
+
+        </div>
+
+
+        <div class="summary-card">
+
+            <div class="summary-icon green">
+                <i class="fa-solid fa-arrow-down"></i>
+            </div>
+
+            <div>
+                <span>Credits</span>
+
+                <strong>
+                    {{ credit_count }}
+                </strong>
+            </div>
+
+        </div>
+
+
+        <div class="summary-card">
+
+            <div class="summary-icon red">
+                <i class="fa-solid fa-arrow-up"></i>
+            </div>
+
+            <div>
+                <span>Debits</span>
+
+                <strong>
+                    {{ debit_count }}
+                </strong>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- STATEMENT CARD -->
+    <div class="statement-card">
+
+        <div class="card-header">
+
+            <div>
+
+                <h2>Transaction Statement</h2>
+
+                <p>
+                    View your recent account transactions.
+                </p>
+
+            </div>
+
+
+            <!-- SEARCH -->
+            <div class="statement-search">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input
+                    type="text"
+                    id="statementSearch"
+                    placeholder="Search transaction..."
+                >
+
+            </div>
+
+        </div>
+
+
+        <!-- TABLE -->
+        <div class="table-wrapper">
+
+            <table id="statementTable">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Date</th>
+
+                        <th>Transaction</th>
+
+                        <th>Type</th>
+
+                        <th>Amount</th>
+
+                        <th>Balance After</th>
+
+                        <th>Status</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    {% for transaction in transactions %}
+
+                    <tr>
+
+                        <!-- DATE -->
+                        <td>
+
+                            <div class="date-info">
+
+                                <strong>
+                                    {{ transaction.created_at|date:"d M Y" }}
+                                </strong>
+
+                                <small>
+                                    {{ transaction.created_at|date:"h:i A" }}
+                                </small>
+
+                            </div>
+
+                        </td>
+
+
+                        <!-- DESCRIPTION -->
+                        <td>
+
+                            <div class="transaction-info">
+
+                                <div class="transaction-icon">
+
+                                    {% if transaction.transaction_type == "CREDIT" or transaction.transaction_type == "DEPOSIT" %}
+
+                                        <i class="fa-solid fa-arrow-down"></i>
+
+                                    {% elif transaction.transaction_type == "WITHDRAW" or transaction.transaction_type == "TRANSFER" or transaction.transaction_type == "BILL_PAYMENT" %}
+
+                                        <i class="fa-solid fa-arrow-up"></i>
+
+                                    {% else %}
+
+                                        <i class="fa-solid fa-money-bill-transfer"></i>
+
+                                    {% endif %}
+
+                                </div>
+
+
+                                <div>
+
+                                    <strong>
+                                        {{ transaction.description|default:"Transaction" }}
+                                    </strong>
+
+                                    <small>
+                                        Transaction #{{ transaction.id }}
+                                    </small>
+
+                                </div>
+
+                            </div>
+
+                        </td>
+
+
+                        <!-- TYPE -->
+                        <td>
+
+                            <span class="type-badge">
+
+                                {{ transaction.transaction_type }}
+
+                            </span>
+
+                        </td>
+
+
+                        <!-- AMOUNT -->
+                        <td>
+
+                            {% if transaction.transaction_type == "CREDIT" or transaction.transaction_type == "DEPOSIT" %}
+
+                                <span class="credit-amount">
+                                    +₹{{ transaction.amount|floatformat:2 }}
+                                </span>
+
+                            {% else %}
+
+                                <span class="debit-amount">
+                                    -₹{{ transaction.amount|floatformat:2 }}
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <!-- BALANCE -->
+                        <td>
+
+                            <strong class="balance-amount">
+                                ₹{{ transaction.balance_after|floatformat:2 }}
+                            </strong>
+
+                        </td>
+
+
+                        <!-- STATUS -->
+                        <td>
+
+                            <span class="status-success">
+
+                                <i class="fa-solid fa-circle-check"></i>
+
+                                {{ transaction.status }}
+
+                            </span>
+
+                        </td>
+
+                    </tr>
+
+
+                    {% empty %}
+
+                    <tr>
+
+                        <td colspan="6">
+
+                            <div class="empty-state">
+
+                                <div class="empty-icon">
+
+                                    <i class="fa-solid fa-file-lines"></i>
+
+                                </div>
+
+                                <h3>No Transactions Found</h3>
+
+                                <p>
+                                    You don't have any transactions yet.
+                                </p>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+{% endblock %}
+
+
+{% block extra_js %}
+
+<script>
+
+const searchInput =
+    document.getElementById("statementSearch");
+
+searchInput.addEventListener("keyup", function () {
+
+    const searchValue =
+        this.value.toLowerCase();
+
+    const rows =
+        document.querySelectorAll(
+            "#statementTable tbody tr"
+        );
+
+    rows.forEach(function (row) {
+
+        const text =
+            row.innerText.toLowerCase();
+
+        if (text.includes(searchValue)) {
+
+            row.style.display = "";
+
+        } else {
+
+            row.style.display = "none";
+
+        }
+
+    });
+
+});
+
+</script>
+
+{% endblock %}

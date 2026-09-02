@@ -1,0 +1,374 @@
+{% extends 'banking/base.html' %}
+{% load static %}
+
+{% block title %}
+SecureBank - My Cards
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/cards.css' %}">
+{% endblock %}
+
+
+{% block content %}
+
+<div class="cards-page">
+
+    <!-- PAGE HEADER -->
+
+    <div class="page-header">
+
+        <div>
+
+            <h1>My Cards</h1>
+
+            <div class="breadcrumb">
+
+                <a href="{% url 'dashboard' %}">
+                    <i class="fa-solid fa-house"></i>
+                    Dashboard
+                </a>
+
+                <span>/</span>
+
+                <span>Cards</span>
+
+            </div>
+
+        </div>
+
+
+        <a href="{% url 'add_card' %}" class="add-card-btn">
+
+            <i class="fa-solid fa-plus"></i>
+
+            Add New Card
+
+        </a>
+
+    </div>
+
+
+    <!-- MESSAGES -->
+
+    {% if messages %}
+
+    {% for message in messages %}
+
+    <div class="message {{ message.tags }}">
+
+        <i class="fa-solid fa-circle-info"></i>
+
+        {{ message }}
+
+    </div>
+
+    {% endfor %}
+
+    {% endif %}
+
+
+    <!-- SUMMARY -->
+
+    <div class="summary-cards">
+
+        <div class="summary-card">
+
+            <div class="summary-icon blue">
+
+                <i class="fa-solid fa-credit-card"></i>
+
+            </div>
+
+            <div>
+
+                <span>Total Cards</span>
+
+                <strong>
+                    {{ cards|length }}
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <div class="summary-card">
+
+            <div class="summary-icon green">
+
+                <i class="fa-solid fa-circle-check"></i>
+
+            </div>
+
+            <div>
+
+                <span>Active Cards</span>
+
+                <strong>
+
+                    {{ active_cards_count }}
+
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <div class="summary-card">
+
+            <div class="summary-icon purple">
+
+                <i class="fa-solid fa-lock"></i>
+
+            </div>
+
+            <div>
+
+                <span>Blocked Cards</span>
+
+                <strong>
+
+                    {{ blocked_cards_count }}
+
+                </strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- CARDS -->
+
+    <div class="cards-section">
+
+        <div class="section-heading">
+
+            <div>
+
+                <h2>My Bank Cards</h2>
+
+                <p>
+                    Manage your debit and credit cards
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="cards-grid">
+
+            {% for card in cards %}
+
+            <div class="bank-card">
+
+
+                <!-- CARD TOP -->
+
+                <div class="bank-card-top">
+
+                    <span class="bank-name">
+                        SecureBank
+                    </span>
+
+                    <i class="fa-solid fa-wifi card-contactless"></i>
+
+                </div>
+
+
+                <!-- CHIP -->
+
+                <div class="card-chip">
+
+                    <div></div>
+
+                </div>
+
+
+                <!-- CARD NUMBER -->
+
+                <div class="card-number">
+
+                    **** **** **** {{ card.card_number|slice:"-4:" }}
+
+                </div>
+
+
+                <!-- CARD BOTTOM -->
+
+                <div class="card-bottom">
+
+                    <div>
+
+                        <small>
+                            CARD HOLDER
+                        </small>
+
+                        <strong>
+                            {{ card.card_holder_name|upper }}
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <small>
+                            VALID THRU
+                        </small>
+
+                        <strong>
+                            {{ card.expiry_date|date:"m/y" }}
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <small>
+                            TYPE
+                        </small>
+
+                        <strong>
+                            {{ card.get_card_type_display }}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- CARD DETAILS -->
+
+            <div class="card-details">
+
+                <div class="card-detail-row">
+
+                    <span>Account</span>
+
+                    <strong>
+                        {{ card.account.account_number }}
+                    </strong>
+
+                </div>
+
+
+                <div class="card-detail-row">
+
+                    <span>Card Type</span>
+
+                    <strong>
+                        {{ card.get_card_type_display }}
+                    </strong>
+
+                </div>
+
+
+                <div class="card-detail-row">
+
+                    <span>Status</span>
+
+                    {% if card.status == "ACTIVE" %}
+
+                    <span class="status active">
+                        <i class="fa-solid fa-circle-check"></i>
+                        Active
+                    </span>
+
+                    {% elif card.status == "BLOCKED" %}
+
+                    <span class="status blocked">
+                        <i class="fa-solid fa-lock"></i>
+                        Blocked
+                    </span>
+
+                    {% else %}
+
+                    <span class="status expired">
+                        <i class="fa-solid fa-clock"></i>
+                        Expired
+                    </span>
+
+                    {% endif %}
+
+                </div>
+
+                <div class="card-actions">
+
+                    {% if card.status == "ACTIVE" %}
+
+                    <a href="{% url 'block_card' card.id %}" class="block-card-btn">
+
+                        <i class="fa-solid fa-lock"></i>
+                        Block Card
+
+                    </a>
+
+                    {% elif card.status == "BLOCKED" %}
+
+                    <a href="{% url 'activate_card' card.id %}" class="activate-card-btn">
+
+                        <i class="fa-solid fa-unlock"></i>
+                        Activate Card
+
+                    </a>
+
+                    {% endif %}
+
+
+                    <a href="{% url 'view_card' card.id %}" class="view-card-btn">
+
+                        <i class="fa-solid fa-eye"></i>
+                        View Card
+
+                    </a>
+
+                </div>
+            </div>
+
+            {% empty %}
+
+
+            <!-- EMPTY -->
+
+            <div class="empty-card">
+
+                <div class="empty-icon">
+
+                    <i class="fa-solid fa-credit-card"></i>
+
+                </div>
+
+                <h3>No Cards Found</h3>
+
+                <p>
+                    You don't have any bank cards yet.
+                </p>
+
+                <a href="#" class="add-card-empty">
+
+                    <i class="fa-solid fa-plus"></i>
+
+                    Add New Card
+
+                </a>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,398 @@
+* {
+    box-sizing: border-box;
+}
+
+
+body {
+    background: #f7f9fc;
+    color: #102044;
+}
+
+
+/* ================= PAGE ================= */
+
+.page-container {
+    padding: 25px;
+}
+
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+
+.page-header h1 {
+    margin: 0 0 8px;
+    font-size: 27px;
+    font-weight: 600;
+}
+
+
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #687890;
+    font-size: 13px;
+}
+
+
+.breadcrumb a {
+    color: #0868ee;
+    text-decoration: none;
+}
+
+
+/* ================= MESSAGE ================= */
+
+.message {
+    padding: 13px 16px;
+    border-radius: 7px;
+    margin-bottom: 18px;
+    font-size: 13px;
+}
+
+
+.message.success {
+    background: #eaf7ed;
+    color: #19833d;
+    border: 1px solid #bfe6c9;
+}
+
+
+.message.error {
+    background: #fff0f0;
+    color: #dc2626;
+    border: 1px solid #f3bcbc;
+}
+
+
+/* ================= LAYOUT ================= */
+
+.payment-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 22px;
+    align-items: start;
+}
+
+
+/* ================= PAYMENT CARD ================= */
+
+.payment-card {
+    background: white;
+    border: 1px solid #e3e8ef;
+    border-radius: 9px;
+    padding: 25px;
+    box-shadow: 0 2px 8px rgba(20, 40, 70, 0.04);
+}
+
+
+.card-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #edf0f4;
+}
+
+
+.heading-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 8px;
+    background: #edf4ff;
+    color: #0868ee;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+}
+
+
+.card-heading h2 {
+    margin: 0;
+    font-size: 18px;
+}
+
+
+.card-heading p {
+    margin: 5px 0 0;
+    color: #728097;
+    font-size: 12px;
+}
+
+
+/* ================= FORM ================= */
+
+.form-group {
+    margin-top: 21px;
+}
+
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+.form-group label span {
+    color: #dc2626;
+}
+
+
+.form-group label small {
+    color: #7a8799;
+    font-weight: normal;
+}
+
+
+.form-group select,
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 13px;
+    border: 1px solid #d8e0ea;
+    border-radius: 6px;
+    background: white;
+    color: #203653;
+    outline: none;
+    font-size: 13px;
+}
+
+
+.form-group select:focus,
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #0868ee;
+    box-shadow: 0 0 0 2px rgba(8, 104, 238, 0.08);
+}
+
+
+.form-group textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+
+/* ================= ERROR ================= */
+
+.field-error {
+    color: #dc2626;
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+
+/* ================= SECURITY ================= */
+
+.secure-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    margin-top: 22px;
+    padding: 13px;
+
+    background: #effbf3;
+    border: 1px solid #c9ead2;
+    border-radius: 7px;
+
+    color: #16853c;
+}
+
+
+.secure-note i {
+    font-size: 18px;
+    margin-top: 2px;
+}
+
+
+.secure-note strong {
+    display: block;
+    font-size: 13px;
+}
+
+
+.secure-note p {
+    margin: 4px 0 0;
+    font-size: 12px;
+    color: #43825a;
+}
+
+
+/* ================= BUTTONS ================= */
+
+.form-buttons {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 23px;
+}
+
+
+.cancel-button {
+    padding: 11px 25px;
+    border: 1px solid #d5dde7;
+    border-radius: 6px;
+    text-decoration: none;
+    color: #203653;
+    font-size: 13px;
+}
+
+
+.cancel-button:hover {
+    background: #f7f9fc;
+}
+
+
+.pay-button {
+    border: 0;
+    border-radius: 6px;
+    padding: 12px 28px;
+
+    background: #0868ee;
+    color: white;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+
+.pay-button:hover {
+    background: #075dcc;
+}
+
+
+/* ================= INFO CARD ================= */
+
+.info-card {
+    background: white;
+    border: 1px solid #e3e8ef;
+    border-radius: 9px;
+    padding: 22px;
+    box-shadow: 0 2px 8px rgba(20, 40, 70, 0.04);
+}
+
+
+.info-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding-bottom: 17px;
+    border-bottom: 1px solid #edf0f4;
+}
+
+
+.info-heading i {
+    color: #0868ee;
+}
+
+
+.info-heading h2 {
+    margin: 0;
+    font-size: 16px;
+}
+
+
+/* ================= INFO ITEMS ================= */
+
+.info-item {
+    display: flex;
+    gap: 13px;
+    margin-top: 21px;
+}
+
+
+.info-item > i {
+    color: #0868ee;
+    font-size: 17px;
+    margin-top: 3px;
+}
+
+
+.info-item strong {
+    display: block;
+    font-size: 13px;
+}
+
+
+.info-item p {
+    margin: 5px 0 0;
+    color: #728097;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+
+/* ================= ACCOUNT BOX ================= */
+
+.account-box {
+    margin-top: 25px;
+    padding: 15px;
+
+    background: #f3f7ff;
+    border: 1px solid #dbe8ff;
+    border-radius: 7px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+
+.account-box span {
+    color: #687890;
+    font-size: 12px;
+}
+
+
+.account-box strong {
+    color: #0868ee;
+    font-size: 18px;
+}
+
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 900px) {
+
+    .payment-layout {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .page-container {
+        padding: 15px;
+    }
+
+
+    .payment-card,
+    .info-card {
+        padding: 18px;
+    }
+
+
+    .form-buttons {
+        gap: 10px;
+    }
+
+
+    .cancel-button,
+    .pay-button {
+        padding: 10px 17px;
+    }
+
+}

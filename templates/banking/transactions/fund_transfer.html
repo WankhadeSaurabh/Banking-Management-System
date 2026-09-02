@@ -1,0 +1,647 @@
+{% extends 'banking/base.html' %}
+{% load static %}
+
+{% block title %}
+SecureBank - Fund Transfer
+{% endblock %}
+
+
+{% block extra_css %}
+
+<link rel="stylesheet" href="{% static 'css/fund_transfer.css' %}">
+
+{% endblock %}
+
+
+{% block content %}
+
+
+<!-- ================= PAGE HEADER ================= -->
+
+<section class="page-header">
+
+    <h1>
+        Fund Transfer
+    </h1>
+
+
+    <div class="breadcrumb">
+
+        <a href="{% url 'dashboard' %}">
+
+            <i class="fa-solid fa-house"></i>
+
+            Dashboard
+
+        </a>
+
+        <span>/</span>
+
+        <span>Transactions</span>
+
+        <span>/</span>
+
+        <span>Fund Transfer</span>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= MESSAGES ================= -->
+
+{% if messages %}
+
+{% for message in messages %}
+
+<div class="message {{ message.tags }}">
+
+    <i class="fa-solid fa-circle-info"></i>
+
+    {{ message }}
+
+</div>
+
+{% endfor %}
+
+{% endif %}
+
+
+
+<!-- ================= TOP CARDS ================= -->
+
+<section class="top-cards">
+
+
+    <!-- FROM ACCOUNT -->
+
+    <div class="card">
+
+        <div class="card-title">
+
+            <i class="fa-solid fa-building-columns"></i>
+
+            <h3>
+                From Account
+            </h3>
+
+        </div>
+
+
+        <label>
+            Select Account
+        </label>
+
+
+        {% if accounts %}
+
+        <select id="account-select">
+
+            {% for account in accounts %}
+
+            <option value="{{ account.id }}" data-balance="{{ account.balance }}"
+                data-account-name="{{ account.get_account_type_display }}"
+                data-account-number="{{ account.account_number }}">
+
+                {{ account.get_account_type_display }}
+                -
+                {{ account.account_number }}
+
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+
+        <div class="available-balance">
+
+            <span>
+                Available Balance
+            </span>
+
+            <strong id="available-balance">
+
+                ₹{{ accounts.0.balance|floatformat:2 }}
+
+            </strong>
+
+        </div>
+
+        {% else %}
+
+        <div class="no-data">
+
+            No active account available.
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+
+
+    <!-- QUICK LIMIT -->
+
+    <div class="card">
+
+        <div class="card-title">
+
+            <i class="fa-solid fa-gauge-high"></i>
+
+            <h3>
+                Quick Limit
+            </h3>
+
+        </div>
+
+
+        <div class="limit-row">
+
+            <span>
+                Daily Transfer Limit
+            </span>
+
+            <strong>
+                ₹{{ daily_limit|floatformat:2 }}
+            </strong>
+
+        </div>
+
+
+        <div class="limit-row">
+
+            <span>
+                Used Today
+            </span>
+
+            <strong>
+                ₹{{ used_today|floatformat:2 }}
+            </strong>
+
+        </div>
+
+
+        <div class="limit-row remaining">
+
+            <span>
+                Remaining Limit
+            </span>
+
+            <strong>
+                ₹{{ remaining_limit|floatformat:2 }}
+            </strong>
+
+        </div>
+
+
+        <div class="progress">
+
+            <div class="progress-bar" style="width: 0%;"></div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- RECENT BENEFICIARIES -->
+
+    <div class="card">
+
+        <div class="card-title">
+
+            <i class="fa-solid fa-users"></i>
+
+            <h3>
+                Recent Beneficiaries
+            </h3>
+
+            <a href="#">
+                View All
+            </a>
+
+        </div>
+
+
+        {% for beneficiary in recent_beneficiaries %}
+
+        <div class="beneficiary">
+
+            <div class="beneficiary-avatar">
+
+                {{ beneficiary.name|slice:":2"|upper }}
+
+            </div>
+
+
+            <div class="beneficiary-info">
+
+                <strong>
+                    {{ beneficiary.name }}
+                </strong>
+
+                <small>
+                    {{ beneficiary.account_number }}
+                </small>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="no-data">
+
+            No beneficiaries found.
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= TRANSFER SECTION ================= -->
+
+<section class="transfer-layout">
+
+
+    <!-- ================= FORM ================= -->
+
+    <div class="transfer-card">
+
+
+        <div class="section-heading">
+
+            <i class="fa-solid fa-building-columns"></i>
+
+            <h2>
+                Transfer Details
+            </h2>
+
+        </div>
+
+
+        <form method="POST" id="transfer-form">
+
+            {% csrf_token %}
+
+
+            <!-- TRANSFER TYPE -->
+
+            <div class="form-group">
+
+                <label>
+                    Transfer Type
+                </label>
+
+
+                <div class="radio-group">
+
+                    <label>
+
+                        <input type="radio" name="transfer_type" value="WITHIN_BANK" checked>
+
+                        Within Bank
+
+                    </label>
+
+
+                    <label>
+
+                        <input type="radio" name="transfer_type" value="OTHER_BANK" disabled>
+
+                        Other Bank (NEFT/IMPS/RTGS)
+
+                    </label>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- FROM ACCOUNT -->
+
+            <div class="form-group">
+
+                <label>
+
+                    From Account
+
+                    <span>*</span>
+
+                </label>
+
+
+                {{ form.from_account }}
+
+
+                {% if form.from_account.errors %}
+
+                <div class="field-error">
+
+                    {{ form.from_account.errors }}
+
+                </div>
+
+                {% endif %}
+
+            </div>
+
+
+
+            <!-- BENEFICIARY -->
+
+            <div class="form-group">
+
+                <label>
+
+                    Beneficiary
+
+                    <span>*</span>
+
+                </label>
+
+
+                <div class="beneficiary-select">
+
+                    {{ form.beneficiary }}
+
+
+                    <a href="{% url 'add_beneficiary' %}">
+                        <i class="fa-solid fa-plus"></i>
+                        Add New Beneficiary
+                    </a>
+
+                </div>
+
+
+                {% if form.beneficiary.errors %}
+
+                <div class="field-error">
+
+                    {{ form.beneficiary.errors }}
+
+                </div>
+
+                {% endif %}
+
+            </div>
+
+
+
+            <!-- AMOUNT -->
+
+            <div class="form-group">
+
+                <label>
+
+                    Amount
+
+                    <span>*</span>
+
+                </label>
+
+
+                {{ form.amount }}
+
+
+                {% if form.amount.errors %}
+
+                <div class="field-error">
+
+                    {{ form.amount.errors }}
+
+                </div>
+
+                {% endif %}
+
+            </div>
+
+
+
+            <!-- QUICK AMOUNT -->
+
+            <div class="quick-amounts">
+
+                <button type="button" class="quick-amount" data-amount="1000">
+                    ₹1,000
+                </button>
+
+
+                <button type="button" class="quick-amount" data-amount="5000">
+                    ₹5,000
+                </button>
+
+
+                <button type="button" class="quick-amount" data-amount="10000">
+                    ₹10,000
+                </button>
+
+
+                <button type="button" class="quick-amount" data-amount="50000">
+                    ₹50,000
+                </button>
+
+            </div>
+
+
+
+            <!-- REMARKS -->
+
+            <div class="form-group">
+
+                <label>
+
+                    Remarks
+
+                    <small>
+                        (Optional)
+                    </small>
+
+                </label>
+
+
+                {{ form.remarks }}
+
+            </div>
+
+
+
+            <!-- SECURITY -->
+
+            <div class="secure-note">
+
+                <i class="fa-solid fa-shield-halved"></i>
+
+                Your transfer is securely processed.
+
+            </div>
+
+
+
+            <!-- BUTTONS -->
+
+            <div class="form-buttons">
+
+                <a href="{% url 'dashboard' %}" class="cancel-button">
+
+                    Cancel
+
+                </a>
+
+
+                <button type="submit" class="transfer-button">
+
+                    <i class="fa-solid fa-paper-plane"></i>
+
+                    Transfer Now
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+
+
+    <!-- ================= SUMMARY ================= -->
+
+    <div class="summary-card">
+
+
+        <div class="section-heading">
+
+            <i class="fa-solid fa-arrow-right-arrow-left"></i>
+
+            <h2>
+                Transfer Summary
+            </h2>
+
+        </div>
+
+
+        <div class="summary-row">
+
+            <span>
+                From Account
+            </span>
+
+
+            <strong id="summary-account">
+
+                {% if accounts %}
+
+                {{ accounts.0.get_account_type_display }}
+
+                {% else %}
+
+                -
+
+                {% endif %}
+
+            </strong>
+
+        </div>
+
+
+
+        <div class="summary-row">
+
+            <span>
+                Available Balance
+            </span>
+
+
+            <strong id="summary-balance">
+
+                {% if accounts %}
+
+                ₹{{ accounts.0.balance|floatformat:2 }}
+
+                {% else %}
+
+                ₹0.00
+
+                {% endif %}
+
+            </strong>
+
+        </div>
+
+
+
+        <div class="summary-row">
+
+            <span>
+                Transfer Amount
+            </span>
+
+
+            <strong id="summary-amount">
+
+                ₹0.00
+
+            </strong>
+
+        </div>
+
+
+
+        <div class="summary-total">
+
+            <span>
+                Total Amount
+            </span>
+
+
+            <strong id="summary-total">
+
+                ₹0.00
+
+            </strong>
+
+        </div>
+
+
+
+        <div class="note-box">
+
+            <i class="fa-solid fa-circle-info"></i>
+
+            <strong>
+                Please Note
+            </strong>
+
+            <p>
+
+                Please verify the beneficiary details
+                before confirming the transfer.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+{% endblock %}
+
+
+{% block extra_js %}
+
+<script src="{% static 'js/fund_transfer.js' %}"></script>
+
+{% endblock %}

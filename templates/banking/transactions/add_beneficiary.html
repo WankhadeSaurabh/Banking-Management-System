@@ -1,0 +1,258 @@
+{% extends 'banking/base.html' %}
+{% load static %}
+
+{% block title %}
+SecureBank - Add Beneficiary
+{% endblock %}
+
+{% block extra_css %}
+
+<link rel="stylesheet"
+      href="{% static 'css/add_beneficiary.css' %}">
+
+{% endblock %}
+
+
+{% block content %}
+
+<div class="add-beneficiary-page">
+
+    <!-- PAGE HEADER -->
+
+    <div class="page-header">
+
+        <div>
+
+            <h1>
+                Add Beneficiary
+            </h1>
+
+            <div class="breadcrumb">
+
+                <a href="{% url 'dashboard' %}">
+                    <i class="fa-solid fa-house"></i>
+                    Dashboard
+                </a>
+
+                <span>/</span>
+
+                <a href="{% url 'beneficiaries' %}">
+                    Beneficiaries
+                </a>
+
+                <span>/</span>
+
+                <span>
+                    Add Beneficiary
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- MESSAGE -->
+
+    {% if messages %}
+
+        {% for message in messages %}
+
+            <div class="message {{ message.tags }}">
+
+                <i class="fa-solid fa-circle-info"></i>
+
+                {{ message }}
+
+            </div>
+
+        {% endfor %}
+
+    {% endif %}
+
+
+    <!-- FORM CARD -->
+
+    <div class="beneficiary-card">
+
+        <div class="card-heading">
+
+            <div class="heading-icon">
+
+                <i class="fa-solid fa-user-plus"></i>
+
+            </div>
+
+            <div>
+
+                <h2>
+                    Beneficiary Details
+                </h2>
+
+                <p>
+                    Add a new beneficiary for fund transfers
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <form method="POST"
+              action="{% url 'add_beneficiary' %}">
+
+            {% csrf_token %}
+
+
+            <div class="form-grid">
+
+
+                <!-- NAME -->
+
+                <div class="form-group">
+
+                    <label>
+                        Beneficiary Name
+                        <span>*</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        name="name"
+                        placeholder="Enter beneficiary name"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- ACCOUNT NUMBER -->
+
+                <div class="form-group">
+
+                    <label>
+                        Account Number
+                        <span>*</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        name="account_number"
+                        placeholder="Enter 12 digit account number"
+                        maxlength="12"
+                        minlength="12"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- BANK -->
+
+                <div class="form-group">
+
+                    <label>
+                        Bank Name
+                        <span>*</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        name="bank_name"
+                        placeholder="Enter bank name"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- IFSC -->
+
+                <div class="form-group">
+
+                    <label>
+                        IFSC Code
+                    </label>
+
+                    <input
+                        type="text"
+                        name="ifsc_code"
+                        placeholder="Enter IFSC code"
+                        maxlength="11"
+                    >
+
+                </div>
+
+
+                <!-- NICKNAME -->
+
+                <div class="form-group full-width">
+
+                    <label>
+                        Nickname
+                    </label>
+
+                    <input
+                        type="text"
+                        name="nickname"
+                        placeholder="Example: Brother, Father, Friend"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <!-- SECURITY NOTE -->
+
+            <div class="secure-note">
+
+                <i class="fa-solid fa-shield-halved"></i>
+
+                <div>
+
+                    <strong>
+                        Secure Beneficiary
+                    </strong>
+
+                    <p>
+                        Your beneficiary information is securely stored
+                        and used only for fund transfers.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- BUTTONS -->
+
+            <div class="form-buttons">
+
+                <a href="{% url 'beneficiaries' %}"
+                   class="cancel-button">
+
+                    Cancel
+
+                </a>
+
+
+                <button type="submit"
+                        class="save-button">
+
+                    <i class="fa-solid fa-user-plus"></i>
+
+                    Add Beneficiary
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

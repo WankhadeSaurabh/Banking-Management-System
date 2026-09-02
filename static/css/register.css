@@ -1,0 +1,641 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f5f8fc;
+    color: #17233c;
+}
+
+
+/* =========================
+   MAIN PAGE
+========================= */
+
+.register-page {
+    min-height: 100vh;
+
+    display: flex;
+
+    background: #ffffff;
+}
+
+
+/* =========================
+   LEFT REGISTER SECTION
+========================= */
+
+.register-section {
+
+    width: 50%;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    padding: 40px;
+
+    background: #ffffff;
+}
+
+
+.register-card {
+
+    width: 100%;
+
+    max-width: 430px;
+
+    padding: 35px 40px;
+
+    background: #ffffff;
+
+    border: 1px solid #e5eaf1;
+
+    border-radius: 10px;
+
+    box-shadow: 0 8px 30px rgba(20, 50, 90, 0.08);
+}
+
+
+/* =========================
+   HEADING
+========================= */
+
+.register-heading {
+
+    margin-bottom: 25px;
+}
+
+
+.register-heading h2 {
+
+    font-size: 25px;
+
+    font-weight: 700;
+
+    color: #17233c;
+
+    margin-bottom: 6px;
+}
+
+
+.register-heading p {
+
+    font-size: 13px;
+
+    color: #7c8798;
+
+    margin: 0;
+}
+
+
+/* =========================
+   INPUT
+========================= */
+
+.input-group-custom {
+
+    position: relative;
+
+    width: 100%;
+
+    margin-bottom: 12px;
+}
+
+
+.input-group-custom input {
+
+    width: 100%;
+
+    height: 42px;
+
+    border: 1px solid #dfe5ed;
+
+    border-radius: 5px;
+
+    padding: 0 12px 0 38px;
+
+    font-size: 12px;
+
+    outline: none;
+
+    color: #27364f;
+
+    background: #ffffff;
+
+    transition: 0.2s;
+}
+
+
+.input-group-custom input:focus {
+
+    border-color: #1468df;
+
+    box-shadow: 0 0 0 2px rgba(20, 104, 223, 0.08);
+}
+
+
+.input-group-custom input::placeholder {
+
+    color: #9aa4b3;
+}
+
+
+/* =========================
+   ICON
+========================= */
+
+.input-icon {
+
+    position: absolute;
+
+    left: 13px;
+
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    font-size: 13px;
+
+    color: #7b8798;
+
+    z-index: 2;
+}
+
+
+/* =========================
+   ERRORS
+========================= */
+
+.error-message {
+
+    display: block;
+
+    color: #dc3545;
+
+    font-size: 11px;
+
+    margin-top: -7px;
+
+    margin-bottom: 8px;
+}
+
+
+/* =========================
+   TERMS
+========================= */
+
+.terms-row {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    margin-top: 8px;
+
+    margin-bottom: 18px;
+}
+
+
+.terms-row input {
+
+    width: 13px;
+
+    height: 13px;
+
+    cursor: pointer;
+}
+
+
+.terms-row label {
+
+    font-size: 10px;
+
+    color: #596579;
+
+    cursor: pointer;
+}
+
+
+.terms-row a {
+
+    color: #1468df;
+
+    text-decoration: none;
+
+    font-weight: 600;
+}
+
+
+.terms-row a:hover {
+
+    text-decoration: underline;
+}
+
+
+/* =========================
+   REGISTER BUTTON
+========================= */
+
+.register-btn {
+
+    width: 100%;
+
+    height: 42px;
+
+    border: none;
+
+    border-radius: 4px;
+
+    background: #0867df;
+
+    color: #ffffff;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+
+.register-btn:hover {
+
+    background: #0757c2;
+
+    box-shadow: 0 4px 12px rgba(8, 103, 223, 0.25);
+}
+
+
+/* =========================
+   LOGIN LINK
+========================= */
+
+.login-link {
+
+    text-align: center;
+
+    margin-top: 17px;
+
+    font-size: 11px;
+
+    color: #7b8493;
+}
+
+
+.login-link a {
+
+    color: #0867df;
+
+    text-decoration: none;
+
+    font-weight: 600;
+}
+
+
+.login-link a:hover {
+
+    text-decoration: underline;
+}
+
+
+/* =========================
+   RIGHT ILLUSTRATION
+========================= */
+
+.register-illustration {
+
+    width: 50%;
+
+    min-height: 100vh;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    position: relative;
+
+    overflow: hidden;
+
+    background: linear-gradient(
+        135deg,
+        #f8fbff,
+        #edf5ff
+    );
+}
+
+
+/* =========================
+   ILLUSTRATION AREA
+========================= */
+
+.bank-illustration {
+
+    width: 500px;
+
+    height: 500px;
+
+    position: relative;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+}
+
+
+/* =========================
+   BANK BUILDING
+========================= */
+
+.bank-building {
+
+    position: absolute;
+
+    width: 300px;
+
+    height: 210px;
+
+    top: 125px;
+
+    left: 100px;
+}
+
+
+/* BANK ROOF */
+
+.bank-roof {
+
+    width: 300px;
+
+    height: 75px;
+
+    background: linear-gradient(
+        135deg,
+        #8fa0b7,
+        #b7c4d5
+    );
+
+    clip-path: polygon(
+        50% 0,
+        100% 35%,
+        95% 100%,
+        5% 100%,
+        0 35%
+    );
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    color: white;
+
+    font-size: 22px;
+
+    font-weight: 700;
+
+    text-shadow: 0 1px 2px #65758b;
+}
+
+
+/* COLUMNS */
+
+.bank-columns {
+
+    height: 105px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: flex-end;
+
+    gap: 20px;
+
+    background: #eef3f8;
+
+    padding: 10px 25px;
+}
+
+
+.column {
+
+    width: 35px;
+
+    height: 95px;
+
+    background: linear-gradient(
+        90deg,
+        #c3cedb,
+        #ffffff,
+        #b4c0cf
+    );
+
+    border-radius: 2px;
+}
+
+
+/* BASE */
+
+.bank-base {
+
+    width: 330px;
+
+    height: 18px;
+
+    background: #9baabd;
+
+    margin-left: -15px;
+
+    border-radius: 2px;
+}
+
+
+/* =========================
+   SECURITY SHIELD
+========================= */
+
+.security-shield {
+
+    position: absolute;
+
+    right: 35px;
+
+    bottom: 90px;
+
+    width: 115px;
+
+    height: 135px;
+
+    background: linear-gradient(
+        145deg,
+        #0c75ed,
+        #0752b7
+    );
+
+    clip-path: polygon(
+        50% 0,
+        90% 15%,
+        90% 58%,
+        75% 82%,
+        50% 100%,
+        25% 82%,
+        10% 58%,
+        10% 15%
+    );
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    color: white;
+
+    font-size: 35px;
+
+    box-shadow: 0 15px 25px rgba(0, 65, 150, 0.2);
+}
+
+
+/* =========================
+   DECORATIVE CIRCLES
+========================= */
+
+.circle {
+
+    position: absolute;
+
+    border-radius: 50%;
+
+    background: rgba(28, 115, 226, 0.08);
+}
+
+
+.circle-one {
+
+    width: 100px;
+
+    height: 100px;
+
+    top: 60px;
+
+    right: 55px;
+}
+
+
+.circle-two {
+
+    width: 70px;
+
+    height: 70px;
+
+    bottom: 60px;
+
+    left: 50px;
+}
+
+
+/* =========================
+   LEAVES
+========================= */
+
+.leaf {
+
+    position: absolute;
+
+    font-size: 48px;
+
+    opacity: 0.45;
+}
+
+
+.leaf-one {
+
+    left: 40px;
+
+    top: 150px;
+
+    transform: rotate(-25deg);
+}
+
+
+.leaf-two {
+
+    right: 25px;
+
+    top: 170px;
+
+    transform: rotate(25deg);
+}
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 900px) {
+
+    .register-page {
+
+        flex-direction: column;
+    }
+
+
+    .register-section {
+
+        width: 100%;
+
+        min-height: 100vh;
+
+        padding: 25px;
+    }
+
+
+    .register-illustration {
+
+        display: none;
+    }
+
+
+    .register-card {
+
+        max-width: 450px;
+    }
+}
+
+
+@media (max-width: 500px) {
+
+    .register-section {
+
+        padding: 15px;
+    }
+
+
+    .register-card {
+
+        padding: 25px 20px;
+    }
+
+
+    .register-heading h2 {
+
+        font-size: 22px;
+    }
+}

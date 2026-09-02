@@ -1,0 +1,193 @@
+{% extends 'banking/base.html' %}
+{% load static %}
+
+{% block title %}
+SecureBank - Notifications
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/settings.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="settings-page">
+
+    <div class="page-header">
+
+        <div>
+
+            <h1>Notification Settings</h1>
+
+            <div class="breadcrumb">
+
+                <a href="{% url 'dashboard' %}">
+                    <i class="fa-solid fa-house"></i>
+                    Dashboard
+                </a>
+
+                <span>/</span>
+
+                <a href="{% url 'settings' %}">
+                    Settings
+                </a>
+
+                <span>/</span>
+
+                <span>Notifications</span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    {% if messages %}
+
+        {% for message in messages %}
+
+            <div class="message {{ message.tags }}">
+                <i class="fa-solid fa-circle-check"></i>
+                {{ message }}
+            </div>
+
+        {% endfor %}
+
+    {% endif %}
+
+
+    <div class="settings-container">
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+
+            <!-- TRANSACTION -->
+
+            <div class="settings-card">
+
+                <div class="settings-icon blue">
+
+                    <i class="fa-solid fa-money-bill-transfer"></i>
+
+                </div>
+
+                <div class="settings-content">
+
+                    <h2>Transaction Notifications</h2>
+
+                    <p>
+                        Receive notifications about your banking transactions.
+                    </p>
+
+                    <label class="notification-option">
+
+                        {{ form.transaction_notifications }}
+
+                        <span>
+                            Enable Transaction Notifications
+                        </span>
+
+                    </label>
+
+                </div>
+
+            </div>
+
+
+            <!-- EMAIL -->
+
+            <div class="settings-card">
+
+                <div class="settings-icon green">
+
+                    <i class="fa-solid fa-envelope"></i>
+
+                </div>
+
+                <div class="settings-content">
+
+                    <h2>Email Notifications</h2>
+
+                    <p>
+                        Receive important account updates by email.
+                    </p>
+
+                    <label class="notification-option">
+
+                        {{ form.email_notifications }}
+
+                        <span>
+                            Enable Email Notifications
+                        </span>
+
+                    </label>
+
+                </div>
+
+            </div>
+
+
+            <!-- SECURITY -->
+
+            <div class="settings-card">
+
+                <div class="settings-icon red">
+
+                    <i class="fa-solid fa-shield-halved"></i>
+
+                </div>
+
+                <div class="settings-content">
+
+                    <h2>Security Notifications</h2>
+
+                    <p>
+                        Get alerts for login and security activities.
+                    </p>
+
+                    <label class="notification-option">
+
+                        {{ form.security_notifications }}
+
+                        <span>
+                            Enable Security Notifications
+                        </span>
+
+                    </label>
+
+                </div>
+
+            </div>
+
+
+            <div style="margin-top: 20px;">
+
+                <button type="submit" class="settings-btn">
+
+                    <i class="fa-solid fa-floppy-disk"></i>
+
+                    Save Notification Settings
+
+                </button>
+
+
+                <a href="{% url 'settings' %}"
+                   class="settings-btn"
+                   style="background:#6b7280;">
+
+                    Cancel
+
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

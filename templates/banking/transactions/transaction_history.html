@@ -1,0 +1,635 @@
+{% extends 'banking/base.html' %}
+
+{% load static %}
+
+{% block title %}SecureBank - Transaction History{% endblock %}
+
+{% block extra_css %}
+
+<link rel="stylesheet" href="{% static 'css/transaction_history.css' %}">
+
+{% endblock %}
+
+
+{% block content %}
+
+<!-- ================= TOP BAR ================= -->
+
+<header class="topbar">
+
+    <button class="menu-button" type="button">
+        <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <div class="search-box">
+
+        <input type="text"
+               placeholder="Search anything...">
+
+        <i class="fa-solid fa-magnifying-glass"></i>
+
+    </div>
+
+
+    <div class="topbar-right">
+
+        <i class="fa-regular fa-bell"></i>
+
+        <div class="user-box">
+
+            <div class="user-avatar">
+
+                <i class="fa-solid fa-user"></i>
+
+            </div>
+
+            <div>
+
+                <strong>
+                    {{ request.user.get_full_name|default:request.user.username }}
+                </strong>
+
+                <small>
+                    Customer
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+
+<!-- ================= PAGE HEADER ================= -->
+
+<section class="page-header">
+
+    <div>
+
+        <h1>
+            Transaction History
+        </h1>
+
+        <p>
+            View and manage all your account transactions
+        </p>
+
+    </div>
+
+
+    <div class="breadcrumb">
+
+        <a href="{% url 'dashboard' %}">
+
+            <i class="fa-solid fa-house"></i>
+
+            Dashboard
+
+        </a>
+
+        <span>/</span>
+
+        <span>Transactions</span>
+
+        <span>/</span>
+
+        <span>Transaction History</span>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= MESSAGES ================= -->
+
+{% if messages %}
+
+    {% for message in messages %}
+
+        <div class="message {{ message.tags }}">
+
+            <i class="fa-solid fa-circle-info"></i>
+
+            {{ message }}
+
+        </div>
+
+    {% endfor %}
+
+{% endif %}
+
+
+
+<!-- ================= FILTER CARD ================= -->
+
+<section class="filter-card">
+
+    <div class="filter-heading">
+
+        <div>
+
+            <i class="fa-solid fa-filter"></i>
+
+            <strong>
+                Filter Transactions
+            </strong>
+
+        </div>
+
+    </div>
+
+
+    <form method="GET" class="filter-form">
+
+
+        <!-- ACCOUNT -->
+
+        <div class="filter-group">
+
+            <label>
+                Account
+            </label>
+
+            <select name="account">
+
+                <option value="">
+                    All Accounts
+                </option>
+
+                {% for account in accounts %}
+
+                    <option value="{{ account.id }}"
+                        {% if selected_account == account.id|stringformat:"s" %}
+                            selected
+                        {% endif %}>
+
+                        {{ account.get_account_type_display }}
+                        -
+                        {{ account.account_number }}
+
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+
+
+        <!-- TRANSACTION TYPE -->
+
+        <div class="filter-group">
+
+            <label>
+                Transaction Type
+            </label>
+
+            <select name="type">
+
+                <option value="">
+                    All Types
+                </option>
+
+                <option value="DEPOSIT"
+                    {% if selected_type == "DEPOSIT" %}selected{% endif %}>
+                    Deposit
+                </option>
+
+                <option value="WITHDRAW"
+                    {% if selected_type == "WITHDRAW" %}selected{% endif %}>
+                    Withdraw
+                </option>
+
+                <option value="TRANSFER"
+                    {% if selected_type == "TRANSFER" %}selected{% endif %}>
+                    Transfer
+                </option>
+
+                <option value="BILL_PAYMENT"
+                    {% if selected_type == "BILL_PAYMENT" %}selected{% endif %}>
+                    Bill Payment
+                </option>
+
+                <option value="CREDIT"
+                    {% if selected_type == "CREDIT" %}selected{% endif %}>
+                    Credit
+                </option>
+
+                <option value="DEBIT"
+                    {% if selected_type == "DEBIT" %}selected{% endif %}>
+                    Debit
+                </option>
+
+            </select>
+
+        </div>
+
+
+
+        <!-- STATUS -->
+
+        <div class="filter-group">
+
+            <label>
+                Status
+            </label>
+
+            <select name="status">
+
+                <option value="">
+                    All Status
+                </option>
+
+                <option value="SUCCESS"
+                    {% if selected_status == "SUCCESS" %}selected{% endif %}>
+                    Success
+                </option>
+
+                <option value="PENDING"
+                    {% if selected_status == "PENDING" %}selected{% endif %}>
+                    Pending
+                </option>
+
+                <option value="FAILED"
+                    {% if selected_status == "FAILED" %}selected{% endif %}>
+                    Failed
+                </option>
+
+                <option value="CANCELLED"
+                    {% if selected_status == "CANCELLED" %}selected{% endif %}>
+                    Cancelled
+                </option>
+
+            </select>
+
+        </div>
+
+
+
+        <!-- BUTTON -->
+
+        <button type="submit" class="filter-button">
+
+            <i class="fa-solid fa-filter"></i>
+
+            Apply Filter
+
+        </button>
+
+
+        <a href="{% url 'transaction_history' %}"
+           class="clear-button">
+
+            Clear
+
+        </a>
+
+    </form>
+
+</section>
+
+
+
+<!-- ================= TRANSACTION CARD ================= -->
+
+<section class="transaction-card">
+
+
+    <!-- HEADER -->
+
+    <div class="transaction-header">
+
+        <div>
+
+            <h2>
+                Recent Transactions
+            </h2>
+
+            <p>
+                {% if transactions %}
+                    {{ transactions|length }} transaction(s) found
+                {% else %}
+                    No transactions found
+                {% endif %}
+            </p>
+
+        </div>
+
+
+        <a href="{% url 'fund_transfer' %}"
+           class="transfer-button">
+
+            <i class="fa-solid fa-paper-plane"></i>
+
+            Fund Transfer
+
+        </a>
+
+    </div>
+
+
+
+    <!-- TABLE -->
+
+    <div class="table-wrapper">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>
+                        Transaction ID
+                    </th>
+
+                    <th>
+                        Date & Time
+                    </th>
+
+                    <th>
+                        Account
+                    </th>
+
+                    <th>
+                        Type
+                    </th>
+
+                    <th>
+                        Description
+                    </th>
+
+                    <th>
+                        Amount
+                    </th>
+
+                    <th>
+                        Balance After
+                    </th>
+
+                    <th>
+                        Status
+                    </th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for transaction in transactions %}
+
+                <tr>
+
+
+                    <!-- TRANSACTION ID -->
+
+                    <td>
+
+                        <div class="transaction-id">
+
+                            <i class="fa-solid fa-receipt"></i>
+
+                            <span>
+                                {{ transaction.transaction_id|truncatechars:14 }}
+                            </span>
+
+                        </div>
+
+                    </td>
+
+
+
+                    <!-- DATE -->
+
+                    <td>
+
+                        <div class="date">
+
+                            <strong>
+                                {{ transaction.created_at|date:"d M Y" }}
+                            </strong>
+
+                            <small>
+                                {{ transaction.created_at|date:"h:i A" }}
+                            </small>
+
+                        </div>
+
+                    </td>
+
+
+
+                    <!-- ACCOUNT -->
+
+                    <td>
+
+                        <div class="account-info">
+
+                            <strong>
+                                {{ transaction.account.get_account_type_display }}
+                            </strong>
+
+                            <small>
+                                {{ transaction.account.account_number }}
+                            </small>
+
+                        </div>
+
+                    </td>
+
+
+
+                    <!-- TYPE -->
+
+                    <td>
+
+                        <span class="type-badge
+                            {% if transaction.transaction_type == 'DEPOSIT' %}
+                                deposit
+                            {% elif transaction.transaction_type == 'CREDIT' %}
+                                credit
+                            {% elif transaction.transaction_type == 'WITHDRAW' %}
+                                withdraw
+                            {% elif transaction.transaction_type == 'DEBIT' %}
+                                debit
+                            {% else %}
+                                transfer
+                            {% endif %}">
+
+                            {% if transaction.transaction_type == 'DEPOSIT' %}
+
+                                <i class="fa-solid fa-arrow-down"></i>
+
+                            {% elif transaction.transaction_type == 'CREDIT' %}
+
+                                <i class="fa-solid fa-plus"></i>
+
+                            {% elif transaction.transaction_type == 'WITHDRAW' %}
+
+                                <i class="fa-solid fa-arrow-up"></i>
+
+                            {% elif transaction.transaction_type == 'DEBIT' %}
+
+                                <i class="fa-solid fa-minus"></i>
+
+                            {% else %}
+
+                                <i class="fa-solid fa-arrow-right-arrow-left"></i>
+
+                            {% endif %}
+
+                            {{ transaction.get_transaction_type_display }}
+
+                        </span>
+
+                    </td>
+
+
+
+                    <!-- DESCRIPTION -->
+
+                    <td>
+
+                        <span class="description">
+
+                            {% if transaction.description %}
+
+                                {{ transaction.description }}
+
+                            {% else %}
+
+                                -
+
+                            {% endif %}
+
+                        </span>
+
+                    </td>
+
+
+
+                    <!-- AMOUNT -->
+
+                    <td>
+
+                        <strong class="amount
+                            {% if transaction.transaction_type == 'DEPOSIT' or transaction.transaction_type == 'CREDIT' %}
+                                amount-credit
+                            {% elif transaction.transaction_type == 'WITHDRAW' or transaction.transaction_type == 'DEBIT' %}
+                                amount-debit
+                            {% else %}
+                                amount-transfer
+                            {% endif %}">
+
+                            {% if transaction.transaction_type == 'DEPOSIT' or transaction.transaction_type == 'CREDIT' %}
+
+                                +
+
+                            {% elif transaction.transaction_type == 'WITHDRAW' or transaction.transaction_type == 'DEBIT' %}
+
+                                -
+
+                            {% endif %}
+
+                            ₹{{ transaction.amount|floatformat:2 }}
+
+                        </strong>
+
+                    </td>
+
+
+
+                    <!-- BALANCE -->
+
+                    <td>
+
+                        <strong class="balance">
+
+                            ₹{{ transaction.balance_after|floatformat:2 }}
+
+                        </strong>
+
+                    </td>
+
+
+
+                    <!-- STATUS -->
+
+                    <td>
+
+                        <span class="status
+                            {% if transaction.status == 'SUCCESS' %}
+                                success
+                            {% elif transaction.status == 'PENDING' %}
+                                pending
+                            {% elif transaction.status == 'FAILED' %}
+                                failed
+                            {% else %}
+                                cancelled
+                            {% endif %}">
+
+                            <span class="status-dot"></span>
+
+                            {{ transaction.get_status_display }}
+
+                        </span>
+
+                    </td>
+
+
+                </tr>
+
+
+                {% empty %}
+
+                <tr>
+
+                    <td colspan="8">
+
+                        <div class="empty-state">
+
+                            <div class="empty-icon">
+
+                                <i class="fa-solid fa-receipt"></i>
+
+                            </div>
+
+                            <h3>
+                                No Transactions Found
+                            </h3>
+
+                            <p>
+                                You don't have any transactions matching your filters.
+                            </p>
+
+                            <a href="{% url 'fund_transfer' %}"
+                               class="transfer-button">
+
+                                Make a Transfer
+
+                            </a>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+{% endblock %}

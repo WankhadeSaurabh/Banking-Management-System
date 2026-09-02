@@ -1,0 +1,219 @@
+{% extends "banking/base.html" %}
+{% load static %}
+
+{% block title %}
+SecureBank - Create Account
+{% endblock %}
+
+
+{% block extra_css %}
+
+<link rel="stylesheet" href="{% static 'css/create_account.css' %}">
+
+{% endblock %}
+
+
+{% block content %}
+
+<div class="page-content">
+
+    <!-- HEADER -->
+
+    <div class="create-account-header">
+
+        <div class="breadcrumb">
+
+            <a href="{% url 'dashboard' %}">
+                <i class="fa-solid fa-house"></i>
+                Dashboard
+            </a>
+
+            <span>/</span>
+
+            <span>Create Account</span>
+
+        </div>
+
+        <h1>
+            Create Bank Account
+        </h1>
+
+        <p>
+            Open a new bank account securely.
+        </p>
+
+    </div>
+
+
+    <!-- FORM PANEL -->
+
+    <div class="account-form-panel">
+
+        <div class="account-form-header">
+
+            <div class="form-title-icon">
+                <i class="fa-solid fa-building-columns"></i>
+            </div>
+
+            <div>
+                <h3>
+                    Account Details
+                </h3>
+
+                <p>
+                    Enter your account information below.
+                </p>
+            </div>
+
+        </div>
+
+
+        <form method="POST" class="account-form">
+
+            {% csrf_token %}
+
+
+            <!-- FORM ERRORS -->
+
+            {% if form.non_field_errors %}
+
+            <div class="form-error">
+
+                {{ form.non_field_errors }}
+
+            </div>
+
+            {% endif %}
+
+
+            <!-- ACCOUNT TYPE -->
+
+            <div class="form-group">
+
+                <label for="{{ form.account_type.id_for_label }}">
+                    Account Type
+                </label>
+
+                {{ form.account_type }}
+
+                {% if form.account_type.errors %}
+                <small class="error-text">
+                    {{ form.account_type.errors }}
+                </small>
+                {% endif %}
+
+            </div>
+
+
+            <!-- INITIAL DEPOSIT -->
+
+            <div class="form-group">
+
+                <label for="{{ form.balance.id_for_label }}">
+                    Initial Deposit
+                </label>
+
+                {{ form.balance }}
+
+                {% if form.balance.errors %}
+                <small class="error-text">
+                    {{ form.balance.errors }}
+                </small>
+                {% endif %}
+
+            </div>
+
+
+            <!-- IFSC -->
+
+            <div class="form-group">
+
+                <label for="{{ form.ifsc_code.id_for_label }}">
+                    IFSC Code
+                </label>
+
+                {{ form.ifsc_code }}
+
+                {% if form.ifsc_code.errors %}
+                <small class="error-text">
+                    {{ form.ifsc_code.errors }}
+                </small>
+                {% endif %}
+
+            </div>
+
+
+            <!-- BRANCH -->
+
+            <div class="form-group">
+
+                <label for="{{ form.branch_name.id_for_label }}">
+                    Branch Name
+                </label>
+
+                {{ form.branch_name }}
+
+                {% if form.branch_name.errors %}
+                <small class="error-text">
+                    {{ form.branch_name.errors }}
+                </small>
+                {% endif %}
+
+            </div>
+
+
+            <!-- SECURITY -->
+
+            <div class="security-box">
+
+                <div class="security-icon">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+
+                <div>
+
+                    <strong>
+                        Your information is secure
+                    </strong>
+
+                    <span>
+                        Your banking information is protected.
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- ACTIONS -->
+
+            <div class="form-actions">
+
+                <button type="submit"
+                        class="btn-primary">
+
+                    <i class="fa-solid fa-plus"></i>
+
+                    Create Account
+
+                </button>
+
+
+                <a href="{% url 'dashboard' %}"
+                   class="btn-secondary">
+
+                    <i class="fa-solid fa-arrow-left"></i>
+
+                    Back to Dashboard
+
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

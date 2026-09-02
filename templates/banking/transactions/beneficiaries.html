@@ -1,0 +1,328 @@
+{% extends 'banking/base.html' %}
+{% load static %}
+
+{% block title %}
+SecureBank - Beneficiaries
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/beneficiaries.css' %}">
+{% endblock %}
+
+
+{% block content %}
+
+<div class="beneficiaries-page">
+
+    <!-- PAGE HEADER -->
+    <div class="page-header">
+
+        <div>
+            <h1>Beneficiaries</h1>
+
+            <div class="breadcrumb">
+
+                <a href="{% url 'dashboard' %}">
+                    <i class="fa-solid fa-house"></i>
+                    Dashboard
+                </a>
+
+                <span>/</span>
+
+                <span>Beneficiaries</span>
+
+            </div>
+        </div>
+
+
+        <a href="{% url 'add_beneficiary' %}" class="add-beneficiary-btn">
+            <i class="fa-solid fa-plus"></i>
+            Add Beneficiary
+        </a>
+
+    </div>
+
+
+    <!-- MESSAGES -->
+    {% if messages %}
+
+    {% for message in messages %}
+
+    <div class="message {{ message.tags }}">
+
+        <i class="fa-solid fa-circle-info"></i>
+
+        {{ message }}
+
+    </div>
+
+    {% endfor %}
+
+    {% endif %}
+
+
+
+    <!-- SUMMARY CARDS -->
+    <div class="summary-cards">
+
+        <div class="summary-card">
+
+            <div class="summary-icon blue">
+                <i class="fa-solid fa-users"></i>
+            </div>
+
+            <div>
+                <span>Total Beneficiaries</span>
+
+                <strong>
+                    {{ beneficiaries|length }}
+                </strong>
+            </div>
+
+        </div>
+
+
+        <div class="summary-card">
+
+            <div class="summary-icon green">
+                <i class="fa-solid fa-building-columns"></i>
+            </div>
+
+            <div>
+                <span>Within Bank</span>
+
+                <strong>
+                    {{ within_bank_count }}
+                </strong>
+            </div>
+
+        </div>
+
+
+        <div class="summary-card">
+
+            <div class="summary-icon purple">
+                <i class="fa-solid fa-landmark"></i>
+            </div>
+
+            <div>
+                <span>Other Banks</span>
+
+                <strong>
+                    {{ other_bank_count }}
+                </strong>
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- BENEFICIARIES CARD -->
+    <div class="beneficiaries-card">
+
+        <div class="card-top">
+
+            <div>
+
+                <h2>My Beneficiaries</h2>
+
+                <p>
+                    Manage your saved beneficiaries
+                </p>
+
+            </div>
+
+
+            <div class="search-beneficiary">
+
+                <input type="text" id="beneficiarySearch" placeholder="Search beneficiary...">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- TABLE -->
+        <div class="table-wrapper">
+
+            <table id="beneficiaryTable">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Beneficiary</th>
+
+                        <th>Account Number</th>
+
+                        <th>Bank</th>
+
+                        <th>IFSC Code</th>
+
+                        <th>Added On</th>
+
+                        <th>Action</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    {% for beneficiary in beneficiaries %}
+
+                    <tr>
+
+                        <td>
+
+                            <div class="beneficiary-info">
+
+                                <div class="beneficiary-avatar">
+
+                                    {{ beneficiary.name|slice:":2"|upper }}
+
+                                </div>
+
+                                <div>
+
+                                    <strong>
+                                        {{ beneficiary.name }}
+                                    </strong>
+
+                                    <small>
+                                        Beneficiary
+                                    </small>
+
+                                </div>
+
+                            </div>
+
+                        </td>
+
+
+                        <td>
+                            {{ beneficiary.account_number }}
+                        </td>
+
+
+                        <td>
+                            {{ beneficiary.bank_name|default:"SecureBank" }}
+                        </td>
+
+
+                        <td>
+                            {{ beneficiary.ifsc_code|default:"-" }}
+                        </td>
+
+
+                        <td>
+                            {{ beneficiary.created_at|date:"d M Y" }}
+                        </td>
+
+
+                        <td>
+
+                            <div class="action-buttons">
+
+                                <a href="#" class="action-btn view-btn" title="View">
+
+                                    <i class="fa-solid fa-eye"></i>
+
+                                </a>
+
+
+                                <a href="#" class="action-btn delete-btn" title="Delete">
+
+                                    <i class="fa-solid fa-trash"></i>
+
+                                </a>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+
+                        <td colspan="6">
+
+                            <div class="empty-state">
+
+                                <div class="empty-icon">
+                                    <i class="fa-solid fa-users"></i>
+                                </div>
+
+                                <h3>No Beneficiaries Found</h3>
+
+                                <p>
+                                    You have not added any beneficiaries yet.
+                                </p>
+
+                                <a href="#" class="empty-add-btn">
+                                    <i class="fa-solid fa-plus"></i>
+                                    Add Beneficiary
+                                </a>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+{% endblock %}
+
+
+
+{% block extra_js %}
+
+<script>
+
+    const searchInput = document.getElementById("beneficiarySearch");
+
+    searchInput.addEventListener("keyup", function () {
+
+        const searchValue = this.value.toLowerCase();
+
+        const rows = document.querySelectorAll(
+            "#beneficiaryTable tbody tr"
+        );
+
+        rows.forEach(function (row) {
+
+            const text = row.innerText.toLowerCase();
+
+            if (text.includes(searchValue)) {
+                row.style.display = "";
+            } else {
+                row.style.display = "none";
+            }
+
+        });
+
+    });
+
+</script>
+
+{% endblock %}

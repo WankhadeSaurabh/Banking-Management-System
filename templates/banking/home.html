@@ -1,0 +1,625 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SecureBank - Smart Banking</title>
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar navbar-expand-lg secure-navbar">
+
+    <div class="container-fluid px-5">
+
+        <a href="{% url 'home' %}" class="brand">
+
+            <div class="brand-logo">
+                <i class="fa-solid fa-building-columns"></i>
+            </div>
+
+            <div>
+                <div class="brand-name">SecureBank</div>
+                <div class="brand-subtitle">
+                    Banking Management System
+                </div>
+            </div>
+
+        </a>
+
+
+        <div class="nav-links">
+
+            <a href="{% url 'home' %}" class="active">
+                Home
+            </a>
+
+            <a href="#about">
+                About Us
+            </a>
+
+            <a href="#services">
+                Services
+            </a>
+
+            <a href="#features">
+                Features
+            </a>
+
+            <a href="#contact">
+                Contact Us
+            </a>
+
+        </div>
+
+
+        <div class="nav-buttons">
+
+            <a href="{% url 'login' %}" class="login-btn">
+                <i class="fa-solid fa-user"></i>
+                Login
+            </a>
+
+            <a href="{% url 'register' %}" class="register-btn">
+                Register
+            </a>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<!-- ================= HERO ================= -->
+
+<section class="hero">
+
+    <div class="hero-overlay"></div>
+
+    <div class="container-fluid hero-container">
+
+        <!-- LEFT CONTENT -->
+
+        <div class="hero-content">
+
+            <div class="secure-badge">
+                <i class="fa-solid fa-shield-halved"></i>
+                Secure. Reliable. Trusted.
+            </div>
+
+            <h1>
+                Smart Banking<br>
+                for a Better Tomorrow
+            </h1>
+
+            <p>
+                Manage your accounts, transfer money, pay bills,
+                and do much more – all in one secure place.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="{% url 'register' %}" class="primary-btn">
+                    Open New Account
+                    <i class="fa-solid fa-user-plus"></i>
+                </a>
+
+                <a href="#about" class="secondary-btn">
+                    Learn More
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- LOGIN CARD -->
+
+        <div class="login-card">
+
+            <div class="user-circle">
+                <i class="fa-regular fa-user"></i>
+            </div>
+
+            <h2>Welcome Back!</h2>
+
+            <p class="login-subtitle">
+                Login to access your account
+            </p>
+
+            <form method="POST" action="{% url 'login' %}">
+                {% csrf_token %}
+
+                <div class="input-box">
+
+                    <i class="fa-regular fa-envelope"></i>
+
+                    <input
+                        type="text"
+                        name="username"
+                        placeholder="Username / Email"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="input-box">
+
+                    <i class="fa-solid fa-lock"></i>
+
+                    <input
+                        type="password"
+                        name="password"
+                        placeholder="Password"
+                        required
+                    >
+
+                    <i class="fa-regular fa-eye password-eye"></i>
+
+                </div>
+
+
+                <div class="login-options">
+
+                    <label>
+                        <input type="checkbox">
+                        Remember Me
+                    </label>
+
+                    <a href="#">
+                        Forgot Password?
+                    </a>
+
+                </div>
+
+
+                <button type="submit" class="card-login-btn">
+                    Login
+                    <i class="fa-solid fa-circle-arrow-right"></i>
+                </button>
+
+            </form>
+
+
+            <div class="or-line">
+                <span></span>
+                <b>or</b>
+                <span></span>
+            </div>
+
+
+            <p class="register-text">
+                New to SecureBank?
+                <a href="{% url 'register' %}">
+                    Register Now
+                </a>
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FEATURES ================= -->
+
+<section class="feature-section" id="features">
+
+    <div class="feature-container">
+
+        <div class="feature-card">
+
+            <div class="feature-icon blue">
+                <i class="fa-solid fa-building-columns"></i>
+            </div>
+
+            <div>
+                <h4>Account Management</h4>
+                <p>
+                    Manage your accounts with ease and security.
+                </p>
+            </div>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <div class="feature-icon green">
+                <i class="fa-solid fa-right-left"></i>
+            </div>
+
+            <div>
+                <h4>Fund Transfer</h4>
+                <p>
+                    Transfer money instantly anytime, anywhere.
+                </p>
+            </div>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <div class="feature-icon purple">
+                <i class="fa-solid fa-file-invoice"></i>
+            </div>
+
+            <div>
+                <h4>Bill Payments</h4>
+                <p>
+                    Pay your bills and recharges in one click.
+                </p>
+            </div>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <div class="feature-icon orange">
+                <i class="fa-solid fa-chart-column"></i>
+            </div>
+
+            <div>
+                <h4>Account Summary</h4>
+                <p>
+                    Get real-time overview of your account.
+                </p>
+            </div>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <div class="feature-icon cyan">
+                <i class="fa-solid fa-shield-halved"></i>
+            </div>
+
+            <div>
+                <h4>Secure & Safe</h4>
+                <p>
+                    Your security is our top priority.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= ABOUT ================= -->
+
+<section class="about-section" id="about">
+
+    <div class="about-container">
+
+        <div class="about-content">
+
+            <span class="section-label">
+                ABOUT US
+            </span>
+
+            <h2>
+                Modern Banking<br>
+                Made Simple
+            </h2>
+
+            <p>
+                Our Banking Management System is designed to provide
+                a seamless, secure, and efficient banking experience.
+            </p>
+
+
+            <div class="statistics">
+
+                <div class="stat">
+
+                    <div class="stat-icon blue-light">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+
+                    <div>
+                        <strong>10,000+</strong>
+                        <span>Happy Customers</span>
+                    </div>
+
+                </div>
+
+
+                <div class="stat">
+
+                    <div class="stat-icon green-light">
+                        <i class="fa-solid fa-shield"></i>
+                    </div>
+
+                    <div>
+                        <strong>100%</strong>
+                        <span>Secure Transactions</span>
+                    </div>
+
+                </div>
+
+
+                <div class="stat">
+
+                    <div class="stat-icon purple-light">
+                        <i class="fa-solid fa-headset"></i>
+                    </div>
+
+                    <div>
+                        <strong>24/7</strong>
+                        <span>Customer Support</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT BANK ILLUSTRATION -->
+
+        <div class="about-illustration">
+
+            <div class="bank-circle"></div>
+
+            <div class="bank-building">
+
+                <div class="bank-roof">
+                    BANK
+                </div>
+
+                <div class="bank-columns">
+
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+
+                </div>
+
+            </div>
+
+
+            <div class="bank-card">
+
+                <div>
+                    SECUREBANK
+                </div>
+
+                <p>
+                    1234&nbsp;&nbsp;5678&nbsp;&nbsp;9012&nbsp;&nbsp;3456
+                </p>
+
+                <small>
+                    CARD HOLDER
+                </small>
+
+            </div>
+
+
+            <div class="coins">
+                <i class="fa-solid fa-coins"></i>
+            </div>
+
+
+            <div class="security-shield">
+
+                <i class="fa-solid fa-lock"></i>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= SERVICES ================= -->
+
+<section class="services-section" id="services">
+
+    <div class="section-heading">
+
+        <span class="section-label">
+            OUR SERVICES
+        </span>
+
+        <h2>
+            Everything You Need in One Place
+        </h2>
+
+        <p>
+            Simple, secure and convenient banking services.
+        </p>
+
+    </div>
+
+</section>
+<div class="services-grid">
+
+    <div class="service-card">
+        <div class="service-icon blue">
+            <i class="fa-solid fa-building-columns"></i>
+        </div>
+
+        <h3>Account Management</h3>
+
+        <p>
+            Create and manage your bank accounts easily
+            from one secure place.
+        </p>
+    </div>
+
+
+    <div class="service-card">
+        <div class="service-icon green">
+            <i class="fa-solid fa-money-bill-transfer"></i>
+        </div>
+
+        <h3>Fund Transfer</h3>
+
+        <p>
+            Transfer money securely and conveniently
+            between accounts.
+        </p>
+    </div>
+
+
+    <div class="service-card">
+        <div class="service-icon purple">
+            <i class="fa-solid fa-credit-card"></i>
+        </div>
+
+        <h3>Card Management</h3>
+
+        <p>
+            View your cards and manage card status
+            whenever you need.
+        </p>
+    </div>
+
+
+    <div class="service-card">
+        <div class="service-icon orange">
+            <i class="fa-solid fa-file-invoice-dollar"></i>
+        </div>
+
+        <h3>Bill Payments</h3>
+
+        <p>
+            Manage your bill payments quickly and
+            conveniently.
+        </p>
+    </div>
+
+
+    <div class="service-card">
+        <div class="service-icon cyan">
+            <i class="fa-solid fa-users"></i>
+        </div>
+
+        <h3>Beneficiary Management</h3>
+
+        <p>
+            Add and manage beneficiaries for easy
+            fund transfers.
+        </p>
+    </div>
+
+
+    <div class="service-card">
+        <div class="service-icon red">
+            <i class="fa-solid fa-shield-halved"></i>
+        </div>
+
+        <h3>Secure Banking</h3>
+
+        <p>
+            Protect your account with secure
+            authentication and security settings.
+        </p>
+    </div>
+
+</div>
+
+<!-- ================= CONTACT ================= -->
+
+<section id="contact" class="contact-section">
+
+    <h2>SecureBank</h2>
+
+    <p>
+        Banking made simple, secure and reliable.
+    </p>
+
+
+    <!-- CONTACT INFORMATION -->
+
+    <div class="contact-info">
+
+        <!-- EMAIL -->
+
+        <div class="contact-item">
+
+            <div class="contact-icon">
+                <i class="fa-solid fa-envelope"></i>
+            </div>
+
+            <div>
+                <h3>Email</h3>
+
+                <a href="mailto:support@securebank.com">
+                    support@securebank.com
+                </a>
+            </div>
+
+        </div>
+
+
+        <!-- MOBILE -->
+
+        <div class="contact-item">
+
+            <div class="contact-icon">
+                <i class="fa-solid fa-phone"></i>
+            </div>
+
+            <div>
+                <h3>Mobile</h3>
+
+                <a href="tel:+919876543210">
+                    +91 98765 43210
+                </a>
+            </div>
+
+        </div>
+
+
+        <!-- ADDRESS -->
+
+        <div class="contact-item">
+
+            <div class="contact-icon">
+                <i class="fa-solid fa-location-dot"></i>
+            </div>
+
+            <div>
+                <h3>Address</h3>
+
+                <p>
+                    Pune, Maharashtra, India
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+</body>
+</html>

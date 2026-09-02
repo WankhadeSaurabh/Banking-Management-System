@@ -1,0 +1,248 @@
+.view-card-page {
+    padding: 30px;
+}
+
+.page-header {
+    margin-bottom: 25px;
+}
+
+.page-header h1 {
+    margin: 0;
+    font-size: 30px;
+}
+
+.breadcrumb {
+    display: flex;
+    gap: 10px;
+    margin-top: 8px;
+    font-size: 14px;
+}
+
+.breadcrumb a {
+    text-decoration: none;
+}
+
+
+/* MAIN */
+
+.card-view-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    align-items: start;
+}
+
+
+/* CARD */
+
+.card-preview {
+    display: flex;
+    justify-content: center;
+}
+
+.bank-card {
+    width: 100%;
+    max-width: 480px;
+    min-height: 270px;
+    padding: 28px;
+    border-radius: 20px;
+    color: white;
+
+    background: linear-gradient(
+        135deg,
+        #172554,
+        #2563eb
+    );
+
+    box-shadow: 0 15px 35px rgba(0,0,0,.20);
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.bank-name {
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.contactless {
+    font-size: 24px;
+    transform: rotate(90deg);
+}
+
+.chip {
+    width: 50px;
+    height: 38px;
+    background: #d9d9d9;
+    border-radius: 7px;
+    margin-top: 35px;
+}
+
+.card-number {
+    margin-top: 30px;
+    font-size: 22px;
+    letter-spacing: 2px;
+}
+
+.card-bottom {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 35px;
+}
+
+.card-bottom small {
+    display: block;
+    font-size: 9px;
+    opacity: .75;
+    margin-bottom: 5px;
+}
+
+.card-bottom strong {
+    font-size: 13px;
+}
+
+
+/* DETAILS */
+
+.details-card {
+    background: white;
+    border-radius: 16px;
+    padding: 25px;
+    box-shadow: 0 5px 20px rgba(0,0,0,.07);
+}
+
+.details-heading {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.details-heading > i {
+    font-size: 25px;
+}
+
+.details-heading h2 {
+    margin: 0;
+}
+
+.details-heading p {
+    margin: 5px 0 0;
+    font-size: 14px;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 16px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.detail-row > span:first-child {
+    font-size: 14px;
+}
+
+.detail-row strong {
+    font-size: 14px;
+}
+
+
+/* CVV */
+
+.cvv-box {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.cvv-box input {
+    width: 55px;
+    border: none;
+    background: #f5f5f5;
+    padding: 8px;
+    text-align: center;
+    border-radius: 6px;
+    font-weight: 700;
+}
+
+.eye-btn {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+
+/* STATUS */
+
+.status {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status.active {
+    background: #dcfce7;
+}
+
+.status.blocked {
+    background: #fee2e2;
+}
+
+.status.expired {
+    background: #fef3c7;
+}
+
+
+/* BACK */
+
+.back-button {
+    margin-top: 25px;
+}
+
+.back-button a {
+    display: inline-block;
+    padding: 10px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    background: #e8f0ff;
+    font-weight: 600;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 900px) {
+
+    .card-view-layout {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .view-card-page {
+        padding: 15px;
+    }
+
+    .bank-card {
+        padding: 20px;
+    }
+
+    .card-number {
+        font-size: 17px;
+    }
+
+    .detail-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+}

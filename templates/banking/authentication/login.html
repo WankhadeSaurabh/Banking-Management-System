@@ -1,0 +1,279 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SecureBank - Login</title>
+
+    <link rel="stylesheet" href="{% static 'css/auth.css' %}">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+    <div class="auth-page">
+
+        <!-- =========================
+             LEFT LOGIN SECTION
+        ========================== -->
+
+        <div class="login-section">
+
+            <div class="login-card">
+
+                <!-- User Icon -->
+                <div class="user-icon">
+                    <span>♙</span>
+                </div>
+
+
+                <h1>Welcome Back!</h1>
+
+                <p class="subtitle">
+                    Login to access your account
+                </p>
+
+
+                <!-- =========================
+                     MESSAGES
+                ========================== -->
+
+                {% if messages %}
+
+                    {% for message in messages %}
+
+                        <div class="message">
+
+                            {{ message }}
+
+                        </div>
+
+                    {% endfor %}
+
+                {% endif %}
+
+
+                <!-- =========================
+                     LOGIN FORM
+                ========================== -->
+
+                <form method="POST">
+
+                    {% csrf_token %}
+
+
+                    <!-- Username -->
+                    <div class="input-group">
+
+                        <span class="input-icon">✉</span>
+
+                        <input
+                            type="text"
+                            name="username"
+                            placeholder="Username / Email"
+                            autocomplete="username"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- Password -->
+                    <div class="input-group">
+
+                        <span class="input-icon">🔒</span>
+
+                        <input
+                            type="password"
+                            name="password"
+                            id="password"
+                            placeholder="Password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- Remember + Forgot -->
+                    <div class="login-options">
+
+                        <label>
+
+                            <input
+                                type="checkbox"
+                                name="remember"
+                            >
+
+                            <span>Remember Me</span>
+
+                        </label>
+
+
+                        <a href="#">
+                            Forgot Password?
+                        </a>
+
+                    </div>
+
+
+                    <!-- Login Button -->
+                    <button
+                        type="submit"
+                        class="login-button"
+                    >
+
+                        Login
+
+                        <span>➜</span>
+
+                    </button>
+
+
+                    <!-- Back To Home -->
+                    <a
+                        href="{% url 'home' %}"
+                        class="home-btn"
+                    >
+
+                        <i class="fa-solid fa-house"></i>
+
+                        <span>Back to Home</span>
+
+                    </a>
+
+                </form>
+
+
+                <!-- =========================
+                     DIVIDER
+                ========================== -->
+
+                <div class="or-divider">
+
+                    <span>or</span>
+
+                </div>
+
+
+                <!-- =========================
+                     REGISTER
+                ========================== -->
+
+                <div class="register-text">
+
+                    New to SecureBank?
+
+                    <a href="{% url 'register' %}">
+                        Register Now
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =========================
+             RIGHT ILLUSTRATION SECTION
+        ========================== -->
+
+        <div class="illustration-section">
+
+
+            <!-- Bank Building -->
+            <div class="bank-building">
+
+                <div class="bank-roof"></div>
+
+                <div class="bank-name">
+                    BANK
+                </div>
+
+                <div class="bank-columns">
+
+                    <div></div>
+                    <div></div>
+                    <div></div>
+                    <div></div>
+
+                </div>
+
+                <div class="bank-base"></div>
+
+            </div>
+
+
+            <!-- Mobile -->
+            <div class="phone">
+
+                <div class="phone-screen">
+
+                    <div class="phone-logo">
+                        ♜
+                    </div>
+
+                    <strong>
+                        SecureBank
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- Card -->
+            <div class="bank-card">
+
+                <div class="card-chip"></div>
+
+                <div class="card-line"></div>
+
+            </div>
+
+
+            <!-- Coins -->
+            <div class="coins">
+
+                <span>●</span>
+                <span>●</span>
+                <span>●</span>
+
+            </div>
+
+
+            <!-- Security Shield -->
+            <div class="security-shield">
+
+                <div class="lock">
+                    🔒
+                </div>
+
+            </div>
+
+
+            <!-- Decorative Leaves -->
+            <div class="leaf leaf-1"></div>
+
+            <div class="leaf leaf-2"></div>
+
+            <div class="leaf leaf-3"></div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

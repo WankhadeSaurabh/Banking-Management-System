@@ -1,0 +1,289 @@
+{% extends 'banking/base.html' %}
+{% load static %}
+
+{% block title %}
+SecureBank - View Card
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/view_card.css' %}">
+{% endblock %}
+
+
+{% block content %}
+
+<div class="view-card-page">
+
+    <div class="page-header">
+
+        <div>
+
+            <h1>View Card</h1>
+
+            <div class="breadcrumb">
+
+                <a href="{% url 'dashboard' %}">
+                    <i class="fa-solid fa-house"></i>
+                    Dashboard
+                </a>
+
+                <span>/</span>
+
+                <a href="{% url 'cards' %}">
+                    My Cards
+                </a>
+
+                <span>/</span>
+
+                <span>View Card</span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="card-view-layout">
+
+
+        <!-- CARD -->
+
+        <div class="card-preview">
+
+            <div class="bank-card">
+
+                <div class="card-top">
+
+                    <span class="bank-name">
+                        SecureBank
+                    </span>
+
+                    <i class="fa-solid fa-wifi contactless"></i>
+
+                </div>
+
+
+                <div class="chip">
+                </div>
+
+
+                <div class="card-number">
+
+                    **** **** ****
+                    {{ card.card_number|slice:"-4:" }}
+
+                </div>
+
+
+                <div class="card-bottom">
+
+                    <div>
+
+                        <small>
+                            CARD HOLDER
+                        </small>
+
+                        <strong>
+                            {{ card.card_holder_name|upper }}
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <small>
+                            VALID THRU
+                        </small>
+
+                        <strong>
+                            {{ card.expiry_date|date:"m/y" }}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- DETAILS -->
+
+        <div class="details-card">
+
+            <div class="details-heading">
+
+                <i class="fa-solid fa-credit-card"></i>
+
+                <div>
+
+                    <h2>Card Details</h2>
+
+                    <p>
+                        Your card information
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="detail-row">
+
+                <span>Card Holder</span>
+
+                <strong>
+                    {{ card.card_holder_name }}
+                </strong>
+
+            </div>
+
+
+            <div class="detail-row">
+
+                <span>Card Number</span>
+
+                <strong>
+                    {{ card.card_number|slice:"0:4" }}
+                    {{ card.card_number|slice:"4:8" }}
+                    {{ card.card_number|slice:"8:12" }}
+                    {{ card.card_number|slice:"12:16" }}
+                </strong>
+
+            </div>
+
+
+            <div class="detail-row">
+
+                <span>Card Type</span>
+
+                <strong>
+                    {{ card.get_card_type_display }}
+                </strong>
+
+            </div>
+
+
+            <div class="detail-row">
+
+                <span>Expiry Date</span>
+
+                <strong>
+                    {{ card.expiry_date|date:"m/y" }}
+                </strong>
+
+            </div>
+
+
+            <!-- CVV -->
+
+            <div class="detail-row">
+
+                <span>CVV</span>
+
+                <div class="cvv-box">
+
+                    <input type="password" id="cvv" value="{{ card.cvv }}" readonly>
+
+                    <button type="button" onclick="toggleCVV()" class="eye-btn">
+
+                        <i class="fa-solid fa-eye" id="cvvIcon"></i>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="detail-row">
+
+                <span>Status</span>
+
+                {% if card.status == "ACTIVE" %}
+
+                <span class="status active">
+                    <i class="fa-solid fa-circle-check"></i>
+                    Active
+                </span>
+
+                {% elif card.status == "BLOCKED" %}
+
+                <span class="status blocked">
+                    <i class="fa-solid fa-lock"></i>
+                    Blocked
+                </span>
+
+                {% else %}
+
+                <span class="status expired">
+                    <i class="fa-solid fa-clock"></i>
+                    Expired
+                </span>
+
+                {% endif %}
+
+            </div>
+
+
+            <div class="detail-row">
+
+                <span>Linked Account</span>
+
+                <strong>
+                    {{ card.account.account_number }}
+                </strong>
+
+            </div>
+
+
+            <div class="back-button">
+
+                <a href="{% url 'cards' %}">
+
+                    <i class="fa-solid fa-arrow-left"></i>
+
+                    Back to My Cards
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+    function toggleCVV() {
+
+        const cvv = document.getElementById("cvv");
+        const icon = document.getElementById("cvvIcon");
+
+        if (cvv.type === "password") {
+
+            cvv.type = "text";
+
+            icon.classList.remove("fa-eye");
+            icon.classList.add("fa-eye-slash");
+
+        } else {
+
+            cvv.type = "password";
+
+            icon.classList.remove("fa-eye-slash");
+            icon.classList.add("fa-eye");
+
+        }
+
+    }
+
+</script>
+
+{% endblock %}

@@ -1,0 +1,595 @@
+{% extends 'banking/base.html' %}
+{% load static %}
+
+
+{% block title %}
+SecureBank - Withdraw
+{% endblock %}
+
+
+
+{% block extra_css %}
+
+<link rel="stylesheet"
+      href="{% static 'css/withdraw.css' %}">
+
+{% endblock %}
+
+
+
+{% block content %}
+
+
+<!-- ================= PAGE HEADER ================= -->
+
+<section class="page-header">
+
+    <div>
+
+        <h1>
+            Withdraw Money
+        </h1>
+
+        <div class="breadcrumb">
+
+            <a href="{% url 'dashboard' %}">
+
+                <i class="fa-solid fa-house"></i>
+
+                Dashboard
+
+            </a>
+
+            <span>/</span>
+
+            <span>Transactions</span>
+
+            <span>/</span>
+
+            <span>Withdraw</span>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= MESSAGES ================= -->
+
+{% if messages %}
+
+    {% for message in messages %}
+
+        <div class="message {{ message.tags }}">
+
+            <i class="fa-solid fa-circle-info"></i>
+
+            {{ message }}
+
+        </div>
+
+    {% endfor %}
+
+{% endif %}
+
+
+
+<!-- ================= MAIN AREA ================= -->
+
+<section class="withdraw-layout">
+
+
+
+    <!-- ================= WITHDRAW FORM ================= -->
+
+    <div class="withdraw-card">
+
+
+        <!-- HEADING -->
+
+        <div class="section-heading">
+
+            <div class="heading-icon">
+
+                <i class="fa-solid fa-money-bill-transfer"></i>
+
+            </div>
+
+            <div>
+
+                <h2>
+                    Withdraw Money
+                </h2>
+
+                <p>
+                    Withdraw money from your bank account
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+
+
+            <!-- ================= ACCOUNT ================= -->
+
+            <div class="form-group">
+
+                <label for="account">
+
+                    Select Account
+
+                    <span>*</span>
+
+                </label>
+
+
+
+                {% if accounts %}
+
+                <select name="account"
+                        id="account"
+                        required>
+
+                    <option value="">
+                        Select an account
+                    </option>
+
+
+                    {% for account in accounts %}
+
+                    <option value="{{ account.id }}"
+                            data-balance="{{ account.balance }}">
+
+                        {{ account.get_account_type_display }}
+
+                        -
+
+                        {{ account.account_number }}
+
+                        -
+
+                        ₹{{ account.balance|floatformat:2 }}
+
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+                {% else %}
+
+                <div class="no-account">
+
+                    <i class="fa-solid fa-circle-exclamation"></i>
+
+                    No active bank account available.
+
+                </div>
+
+                {% endif %}
+
+            </div>
+
+
+
+            <!-- ================= AVAILABLE BALANCE ================= -->
+
+            <div class="balance-box">
+
+                <div class="balance-icon">
+
+                    <i class="fa-solid fa-wallet"></i>
+
+                </div>
+
+                <div>
+
+                    <span>
+                        Available Balance
+                    </span>
+
+                    <strong id="available-balance">
+
+                        {% if accounts %}
+
+                            ₹{{ accounts.0.balance|floatformat:2 }}
+
+                        {% else %}
+
+                            ₹0.00
+
+                        {% endif %}
+
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ================= AMOUNT ================= -->
+
+            <div class="form-group">
+
+                <label for="amount">
+
+                    Withdrawal Amount
+
+                    <span>*</span>
+
+                </label>
+
+
+
+                <div class="amount-input">
+
+                    <span>
+                        ₹
+                    </span>
+
+                    <input type="number"
+                           name="amount"
+                           id="amount"
+                           placeholder="Enter amount"
+                           min="1"
+                           step="0.01"
+                           required>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ================= QUICK AMOUNT ================= -->
+
+            <div class="form-group">
+
+                <label>
+                    Quick Amount
+                </label>
+
+
+                <div class="quick-amounts">
+
+                    <button type="button"
+                            class="quick-amount"
+                            data-amount="1000">
+
+                        ₹1,000
+
+                    </button>
+
+
+                    <button type="button"
+                            class="quick-amount"
+                            data-amount="5000">
+
+                        ₹5,000
+
+                    </button>
+
+
+                    <button type="button"
+                            class="quick-amount"
+                            data-amount="10000">
+
+                        ₹10,000
+
+                    </button>
+
+
+                    <button type="button"
+                            class="quick-amount"
+                            data-amount="50000">
+
+                        ₹50,000
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ================= DESCRIPTION ================= -->
+
+            <div class="form-group">
+
+                <label for="description">
+
+                    Description
+
+                    <small>
+                        (Optional)
+                    </small>
+
+                </label>
+
+
+                <textarea name="description"
+                          id="description"
+                          rows="4"
+                          placeholder="Enter withdrawal description..."></textarea>
+
+            </div>
+
+
+
+            <!-- ================= SECURITY ================= -->
+
+            <div class="secure-note">
+
+                <i class="fa-solid fa-shield-halved"></i>
+
+                <div>
+
+                    <strong>
+                        Secure Transaction
+                    </strong>
+
+                    <p>
+                        Your withdrawal will be securely
+                        recorded in your account.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ================= BUTTONS ================= -->
+
+            <div class="form-buttons">
+
+                <a href="{% url 'dashboard' %}"
+                   class="cancel-button">
+
+                    Cancel
+
+                </a>
+
+
+                {% if accounts %}
+
+                <button type="submit"
+                        class="withdraw-button">
+
+                    <i class="fa-solid fa-money-bill-transfer"></i>
+
+                    Withdraw Money
+
+                </button>
+
+                {% endif %}
+
+            </div>
+
+
+        </form>
+
+    </div>
+
+
+
+    <!-- ================= INFORMATION CARD ================= -->
+
+    <div class="info-card">
+
+
+        <div class="info-heading">
+
+            <div class="info-icon">
+
+                <i class="fa-solid fa-circle-info"></i>
+
+            </div>
+
+            <h2>
+                Withdrawal Information
+            </h2>
+
+        </div>
+
+
+
+        <!-- STEP 1 -->
+
+        <div class="info-item">
+
+            <div class="info-number">
+                1
+            </div>
+
+            <div>
+
+                <strong>
+                    Select Account
+                </strong>
+
+                <p>
+                    Choose the active account
+                    from which you want to withdraw money.
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- STEP 2 -->
+
+        <div class="info-item">
+
+            <div class="info-number">
+                2
+            </div>
+
+            <div>
+
+                <strong>
+                    Check Balance
+                </strong>
+
+                <p>
+                    Make sure your account has
+                    sufficient available balance.
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- STEP 3 -->
+
+        <div class="info-item">
+
+            <div class="info-number">
+                3
+            </div>
+
+            <div>
+
+                <strong>
+                    Enter Amount
+                </strong>
+
+                <p>
+                    Enter the amount you want
+                    to withdraw from your account.
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- STEP 4 -->
+
+        <div class="info-item">
+
+            <div class="info-number">
+                4
+            </div>
+
+            <div>
+
+                <strong>
+                    Confirm Withdrawal
+                </strong>
+
+                <p>
+                    Click Withdraw Money to
+                    complete the transaction.
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- IMPORTANT -->
+
+        <div class="important-note">
+
+            <i class="fa-solid fa-triangle-exclamation"></i>
+
+            <div>
+
+                <strong>
+                    Important
+                </strong>
+
+                <p>
+                    You cannot withdraw an amount
+                    greater than your available balance.
+                </p>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+</section>
+
+
+
+{% endblock %}
+
+
+
+{% block extra_js %}
+
+<script>
+
+    const accountSelect =
+        document.getElementById("account");
+
+    const amountInput =
+        document.getElementById("amount");
+
+    const balanceDisplay =
+        document.getElementById("available-balance");
+
+
+    /* ================= ACCOUNT CHANGE ================= */
+
+    if (accountSelect) {
+
+        accountSelect.addEventListener("change", function () {
+
+            const selectedOption =
+                this.options[this.selectedIndex];
+
+            const balance =
+                selectedOption.dataset.balance || "0";
+
+            balanceDisplay.textContent =
+                "₹" + parseFloat(balance).toFixed(2);
+
+        });
+
+    }
+
+
+
+    /* ================= QUICK AMOUNT ================= */
+
+    document.querySelectorAll(".quick-amount").forEach(button => {
+
+        button.addEventListener("click", function () {
+
+            if (amountInput) {
+
+                amountInput.value =
+                    this.dataset.amount;
+
+            }
+
+        });
+
+    });
+
+</script>
+
+{% endblock %}

@@ -1,0 +1,171 @@
+{% extends 'banking/base.html' %}
+{% load static %}
+
+{% block title %}
+SecureBank - Settings
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/settings.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="settings-page">
+
+    <div class="page-header">
+
+        <div>
+            <h1>Settings</h1>
+
+            <div class="breadcrumb">
+                <a href="{% url 'dashboard' %}">
+                    <i class="fa-solid fa-house"></i>
+                    Dashboard
+                </a>
+
+                <span>/</span>
+
+                <span>Settings</span>
+            </div>
+        </div>
+
+    </div>
+
+
+    <div class="settings-container">
+
+        <!-- ACCOUNT -->
+
+        <div class="settings-card">
+
+            <div class="settings-icon blue">
+                <i class="fa-solid fa-user"></i>
+            </div>
+
+            <div class="settings-content">
+
+                <h2>Account Settings</h2>
+
+                <p>
+                    Manage your personal account information.
+                </p>
+
+                <a href="{% url 'profile' %}" class="settings-btn">
+                    <i class="fa-solid fa-user-pen"></i>
+                    Edit Profile
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- PASSWORD -->
+
+        <div class="settings-card">
+
+            <div class="settings-icon red">
+                <i class="fa-solid fa-lock"></i>
+            </div>
+
+            <div class="settings-content">
+
+                <h2>Security</h2>
+
+                <p>
+                    Change your password and keep your account secure.
+                </p>
+
+                <a href="{% url 'change_password' %}" class="settings-btn">
+                    <i class="fa-solid fa-key"></i>
+                    Change Password
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- NOTIFICATIONS -->
+
+        <div class="settings-card">
+
+            <div class="settings-icon yellow">
+                <i class="fa-solid fa-bell"></i>
+            </div>
+
+            <div class="settings-content">
+
+                <h2>Notifications</h2>
+
+                <p>
+                    Manage your account and transaction notifications.
+                </p>
+
+                <a href="{% url 'notification_settings' %}" class="settings-btn">
+                    <i class="fa-solid fa-gear"></i>
+                    Notification Settings
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- SECURITY -->
+
+        <div class="settings-card">
+
+            <div class="settings-icon green">
+                <i class="fa-solid fa-shield-halved"></i>
+            </div>
+
+            <div class="settings-content">
+
+                <h2>Security Settings</h2>
+
+                <p>
+                    Manage additional security options for your account.
+                </p>
+
+                <a href="{% url 'security_settings' %}" class="settings-btn">
+                    <i class="fa-solid fa-shield"></i>
+                    Security Settings
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- LOGOUT -->
+
+        <div class="settings-card logout-card">
+
+            <div class="settings-icon gray">
+                <i class="fa-solid fa-right-from-bracket"></i>
+            </div>
+
+            <div class="settings-content">
+
+                <h2>Logout</h2>
+
+                <p>
+                    Sign out from your SecureBank account.
+                </p>
+
+                <a href="{% url 'logout' %}" class="logout-btn">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Logout
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

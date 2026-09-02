@@ -1,0 +1,189 @@
+{% extends 'banking/base.html' %}
+{% load static %}
+
+{% block title %}
+SecureBank - Security Settings
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/settings.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="settings-page">
+
+    <div class="page-header">
+
+        <div>
+
+            <h1>Security Settings</h1>
+
+            <div class="breadcrumb">
+
+                <a href="{% url 'dashboard' %}">
+                    <i class="fa-solid fa-house"></i>
+                    Dashboard
+                </a>
+
+                <span>/</span>
+
+                <a href="{% url 'settings' %}">
+                    Settings
+                </a>
+
+                <span>/</span>
+
+                <span>Security</span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    {% if messages %}
+
+        {% for message in messages %}
+
+            <div class="message {{ message.tags }}">
+                <i class="fa-solid fa-circle-check"></i>
+                {{ message }}
+            </div>
+
+        {% endfor %}
+
+    {% endif %}
+
+
+    <div class="settings-container">
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+
+            <!-- LOGIN ALERTS -->
+
+            <div class="settings-card">
+
+                <div class="settings-icon blue">
+                    <i class="fa-solid fa-right-to-bracket"></i>
+                </div>
+
+                <div class="settings-content">
+
+                    <h2>Login Alerts</h2>
+
+                    <p>
+                        Get notified when someone logs into your account.
+                    </p>
+
+                    <label class="notification-option">
+
+                        {{ form.login_alerts }}
+
+                        <span>
+                            Enable Login Alerts
+                        </span>
+
+                    </label>
+
+                </div>
+
+            </div>
+
+
+            <!-- CARD SECURITY -->
+
+            <div class="settings-card">
+
+                <div class="settings-icon red">
+                    <i class="fa-solid fa-credit-card"></i>
+                </div>
+
+                <div class="settings-content">
+
+                    <h2>Card Security Alerts</h2>
+
+                    <p>
+                        Receive alerts about important card activities.
+                    </p>
+
+                    <label class="notification-option">
+
+                        {{ form.card_security_alerts }}
+
+                        <span>
+                            Enable Card Security Alerts
+                        </span>
+
+                    </label>
+
+                </div>
+
+            </div>
+
+
+            <!-- TRANSACTION -->
+
+            <div class="settings-card">
+
+                <div class="settings-icon green">
+                    <i class="fa-solid fa-money-bill-transfer"></i>
+                </div>
+
+                <div class="settings-content">
+
+                    <h2>Transaction Security</h2>
+
+                    <p>
+                        Get security alerts for important transactions.
+                    </p>
+
+                    <label class="notification-option">
+
+                        {{ form.transaction_alerts }}
+
+                        <span>
+                            Enable Transaction Security Alerts
+                        </span>
+
+                    </label>
+
+                </div>
+
+            </div>
+
+
+            <!-- SAVE -->
+
+            <div style="margin-top:20px;">
+
+                <button type="submit" class="settings-btn">
+
+                    <i class="fa-solid fa-floppy-disk"></i>
+
+                    Save Security Settings
+
+                </button>
+
+
+                <a href="{% url 'settings' %}"
+                   class="settings-btn"
+                   style="background:#6b7280;">
+
+                    Cancel
+
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

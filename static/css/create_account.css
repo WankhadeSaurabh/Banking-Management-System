@@ -1,0 +1,385 @@
+/* =========================
+   CREATE ACCOUNT PAGE
+========================= */
+
+.page-content {
+    padding: 35px 40px;
+    background: #f5f7fb;
+    min-height: 100vh;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+.create-account-header {
+    margin-bottom: 28px;
+}
+
+.create-account-header h1 {
+    margin: 12px 0 8px;
+    font-size: 38px;
+    font-weight: 700;
+    color: #102a56;
+}
+
+.create-account-header p {
+    margin: 0;
+    color: #60708a;
+    font-size: 16px;
+}
+
+
+/* =========================
+   BREADCRUMB
+========================= */
+
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    font-size: 14px;
+}
+
+.breadcrumb a {
+    color: #1267d6;
+    text-decoration: none;
+}
+
+.breadcrumb a:hover {
+    text-decoration: underline;
+}
+
+.breadcrumb span {
+    color: #8b98aa;
+}
+
+
+/* =========================
+   FORM PANEL
+========================= */
+
+.account-form-panel {
+    max-width: 1000px;
+
+    background: #ffffff;
+
+    border-radius: 16px;
+
+    padding: 32px;
+
+    border: 1px solid #e5eaf2;
+
+    box-shadow: 0 8px 25px rgba(20, 50, 90, 0.07);
+}
+
+
+/* =========================
+   FORM HEADER
+========================= */
+
+.account-form-header {
+    display: flex;
+    align-items: center;
+
+    gap: 16px;
+
+    margin-bottom: 30px;
+
+    padding-bottom: 22px;
+
+    border-bottom: 1px solid #edf0f5;
+}
+
+.form-title-icon {
+    width: 55px;
+    height: 55px;
+
+    border-radius: 14px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #e8f1ff;
+
+    color: #1267d6;
+
+    font-size: 22px;
+}
+
+.account-form-header h3 {
+    margin: 0 0 5px;
+
+    font-size: 23px;
+
+    color: #102a56;
+}
+
+.account-form-header p {
+    margin: 0;
+
+    color: #718096;
+
+    font-size: 14px;
+}
+
+
+/* =========================
+   FORM GROUP
+========================= */
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+    color: #263b5a;
+}
+
+
+/* =========================
+   INPUTS
+========================= */
+
+.form-control {
+    width: 100%;
+
+    box-sizing: border-box;
+
+    padding: 13px 15px;
+
+    border: 1px solid #d8e0eb;
+
+    border-radius: 9px;
+
+    background: #ffffff;
+
+    color: #24364f;
+
+    font-size: 15px;
+
+    outline: none;
+
+    transition: 0.2s ease;
+}
+
+.form-control:focus {
+    border-color: #1267d6;
+
+    box-shadow: 0 0 0 3px rgba(18, 103, 214, 0.10);
+}
+
+
+/* =========================
+   SELECT
+========================= */
+
+select.form-control {
+    cursor: pointer;
+}
+
+
+/* =========================
+   SECURITY BOX
+========================= */
+
+.security-box {
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+    padding: 17px 18px;
+
+    margin-top: 28px;
+    margin-bottom: 25px;
+
+    background: #eef7ff;
+
+    border: 1px solid #d7eaff;
+
+    border-radius: 10px;
+}
+
+.security-icon {
+    width: 42px;
+    height: 42px;
+
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #dceeff;
+
+    color: #1267d6;
+
+    font-size: 18px;
+}
+
+.security-box strong {
+    display: block;
+
+    color: #19385f;
+
+    font-size: 14px;
+
+    margin-bottom: 4px;
+}
+
+.security-box span {
+    display: block;
+
+    color: #687991;
+
+    font-size: 13px;
+}
+
+
+/* =========================
+   BUTTONS
+========================= */
+
+.form-actions {
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+    padding-top: 5px;
+}
+
+.btn-primary,
+.btn-secondary {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    padding: 12px 22px;
+
+    border-radius: 8px;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition: all 0.2s ease;
+}
+
+
+/* CREATE */
+
+.btn-primary {
+    border: none;
+
+    background: #1267d6;
+
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background: #0d57b8;
+
+    transform: translateY(-1px);
+}
+
+
+/* BACK */
+
+.btn-secondary {
+    background: #ffffff;
+
+    color: #50627a;
+
+    border: 1px solid #d8e0eb;
+}
+
+.btn-secondary:hover {
+    background: #f5f7fa;
+
+    color: #1267d6;
+
+    border-color: #1267d6;
+}
+
+
+/* =========================
+   ERRORS
+========================= */
+
+.form-error {
+    padding: 12px 15px;
+
+    margin-bottom: 20px;
+
+    background: #fff0f0;
+
+    color: #c0392b;
+
+    border: 1px solid #ffd0d0;
+
+    border-radius: 8px;
+}
+
+.error-text {
+    display: block;
+
+    margin-top: 5px;
+
+    color: #d64545;
+
+    font-size: 12px;
+}
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 768px) {
+
+    .page-content {
+        padding: 25px 20px;
+    }
+
+    .create-account-header h1 {
+        font-size: 30px;
+    }
+
+    .account-form-panel {
+        padding: 22px;
+    }
+
+    .form-actions {
+        flex-direction: column;
+
+        align-items: stretch;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+        width: 100%;
+    }
+
+}
